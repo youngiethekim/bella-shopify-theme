@@ -12,48 +12,50 @@
     "loc": {
       "type": "bella-location",
       "settings": {
-        "eyebrow": "Virtual staging near you",
-        "heading": "Virtual Staging Vancouver, BC",
-        "lede": "Virtual staging is a digital marketing technique for real estate photos: an interior designer adds 3D furniture and decor to empty or cleared rooms so potential buyers can see how the space lives, with no physical furniture ever entering the home. Bella is headquartered in Vancouver, and our designers stage Lower Mainland listings in 24 to 48 hours, from {price:virtual-staging} a photo.",
-        "cta_label": "Stage my listing — from {price:virtual-staging}",
+        "eyebrow": "Virtual staging Vancouver, BC",
+        "heading": "Virtual staging in Vancouver",
+        "lede": "Virtual staging digitally furnishes photos of an empty home so buyers can picture living there. Bella Virtual stages Vancouver listings in 24 to 48 hours, starting at {price:virtual-staging} per photo.",
+        "cta_label": "Order virtual staging",
         "cta_link": "/products/virtual-staging",
         "alt_label": "Browse the lookbook",
         "alt_link": "/pages/lookbook",
-        "city": "Vancouver",
-        "market_heading": "Why virtual staging matters in the Vancouver real estate market",
-        "market_text": "<p>Vancouver buyers shop online first, and the region's housing stock is hard on empty photos: glass condo towers shot against grey skies read cold, and compact downtown floor plans look even smaller unfurnished. Home staging fills the square footage believably, so a 550 sq ft Yaletown one-bed reads as a home rather than a box with a view — helping buyers envision the space and building the emotional connection that gets a listing shortlisted.</p><p>The light is a genuine technical problem here for much of the year. An empty white-walled unit photographed under overcast Vancouver skies has almost no warmth in it, and no amount of exposure correction adds the furniture, texture and colour that make a room feel lived in. Staging makes property listings visually appealing without changing the room itself.</p><p>The rest of the Lower Mainland adds variety: townhomes and detached homes in Burnaby, Coquitlam and Surrey, family houses in Langley and the Fraser Valley, and new construction and presale inventory from developers across the region. Each of those buyers is looking for something different, and staging lets the photos show it.</p>",
-        "local_heading": "Virtual staging Vancouver: condos, townhomes and detached homes",
-        "local_text": "<p>Designers stage clean contemporary for Yaletown, Coal Harbour and downtown towers, West Coast warmth for Kitsilano, Mount Pleasant and East Van character homes, and family looks for Burnaby, Richmond, North Vancouver and the suburbs. Compact floor plans get furnished to scale rather than flattered: in a market this expensive per square foot, buyers measure carefully, and staging that oversells a room loses the trust it was meant to build.</p><p>Our team works online, so there is no consultation to schedule: order, upload your photos and your designer handles the interior design, furniture and accessories. Files come back MLS-ready for Realtor.ca in 24 to 48 hours with disclosure guidance. In BC, the BC Financial Services Authority says licensees should label photos that have been altered or enhanced, such as virtually staged photos, so they don't mislead a potential buyer — see our <a href=\"/pages/resources-mls-rules-canada\">Canadian virtual staging compliance guide</a>.</p><p>Volume discounts apply automatically: 5% at 3+ photos, 10% at 6+, 15% at 11+ and 20% at 21+.</p>",
-        "hoods_label": "Where we stage most",
-        "hoods": "Yaletown, Coal Harbour, Kitsilano, Mount Pleasant, East Vancouver, West End, Burnaby, Richmond, North Vancouver, Surrey",
+        "city": "",
+        "market_heading": "",
+        "market_text": "",
+        "local_heading": "",
+        "local_text": "",
         "cred_text": ""
       }
     },
     "steps": {
       "type": "bella-steps",
+      "settings": {
+        "eyebrow": "Three steps",
+        "heading": "How it works"
+      },
       "blocks": {
         "s1": {
           "type": "step",
           "settings": {
-            "title": "Order & upload",
-            "text": "Place your order, then send your photos — right after checkout or whenever you're ready. No upload needed to get started.",
-            "icon": "upload"
+            "icon": "upload",
+            "title": "1. Upload your photos",
+            "text": "Order online, then upload the photos of the empty rooms, right after checkout or whenever you're ready."
           }
         },
         "s2": {
           "type": "step",
           "settings": {
-            "title": "A designer stages it",
-            "text": "A real interior designer furnishes each room to feel lived-in and aspirational, matched to your local market.",
-            "icon": "sofa"
+            "icon": "pen",
+            "title": "2. Choose a style",
+            "text": "Pick a look from the lookbook (Contemporary, Scandinavian, Coastal, Mid-Century Modern and more) or let your designer match it to the home and neighbourhood."
           }
         },
         "s3": {
           "type": "step",
           "settings": {
-            "title": "Approve & download",
-            "text": "Mark up anything you'd like changed, then download MLS-ready files. Unlimited revisions, free for two weeks.",
-            "icon": "check"
+            "icon": "check",
+            "title": "3. Receive staged images",
+            "text": "Designer-staged, MLS-ready photos come back in 24 to 48 hours. Ask for changes free for two weeks after delivery."
           }
         }
       },
@@ -61,17 +63,7 @@
         "s1",
         "s2",
         "s3"
-      ],
-      "settings": {}
-    },
-    "quote": {
-      "type": "bella-trust-quote",
-      "settings": {
-        "quote": "I am so pleased with your services. The virtual staging was awesome. We sold my listing in 8 days with multiple offers.",
-        "attribution": "Joe Benvenuto · Real estate agent, San Francisco CA",
-        "rating": "4.9",
-        "rating_text": "on Google · from verified Bella client reviews"
-      }
+      ]
     },
     "cta": {
       "type": "bella-end-cta",
@@ -79,8 +71,9 @@
         "eyebrow": "Your next listing",
         "heading": "Stage your Vancouver listing this week.",
         "text": "Order today and have designer-staged, MLS-ready photos back in 24 to 48 hours — no crew, no truck, no monthly rental.",
-        "cta_label": "Get started — from {price:virtual-staging} a photo",
-        "fine_print": "Upload after checkout · Unlimited revisions for two weeks · Rework or refund"
+        "cta_label": "Order virtual staging",
+        "fine_print": "Upload after checkout · Unlimited revisions for two weeks · Rework or refund",
+        "cta_link": "/products/virtual-staging"
       }
     },
     "faq": {
@@ -90,56 +83,28 @@
           "type": "qa",
           "settings": {
             "question": "How much does virtual staging cost in Vancouver?",
-            "answer": "Bella virtual staging is {price:virtual-staging} per photo, with volume discounts of 5% at 3+ photos, 10% at 6+, 15% at 11+ and 20% at 21+. Furniture removal, unlimited revisions for two weeks and full usage rights are included — no subscription and no minimum."
+            "answer": "Bella virtual staging is {price:virtual-staging} per photo (C$48 for Canadian clients), paid once. Volume discounts apply automatically: 5% off at 3+ photos, 10% at 6+, 15% at 11+ and 20% at 21+. There is no subscription, no minimum and no furniture rental."
           }
         },
         "q2": {
           "type": "qa",
           "settings": {
-            "question": "How much does home staging cost in Vancouver?",
-            "answer": "Physical staging is priced by the stager, the size of the home and how long the furniture stays, so quotes vary; as a general benchmark, conventional staging runs about $2,000–5,000 a month until the home sells. Virtual staging is {price:virtual-staging} a photo, paid once, with no rental period to extend."
+            "question": "How long does virtual staging take?",
+            "answer": "Staged photos come back in 24 to 48 hours after you upload, with the whole set delivered together. Changes are free for two weeks after delivery."
           }
         },
         "q3": {
           "type": "qa",
           "settings": {
-            "question": "Is virtual staging allowed in BC?",
-            "answer": "Yes. The BC Financial Services Authority says it may be okay to virtually stage a house, but licensees should label photos that have been altered or enhanced so they don't mislead a potential buyer. Add furniture and decor only and never change the property's permanent features. Every Bella order includes disclosure guidance."
+            "question": "How realistic is virtual staging?",
+            "answer": "Each room is staged by a professional interior designer who places 3D furniture to the room's scale, perspective and light, so the result reads like a photo of a furnished room. The before and afters on this page are real Vancouver listings. We add furniture and decor only; walls, windows, floors and views stay as photographed."
           }
         },
         "q4": {
           "type": "qa",
           "settings": {
-            "question": "Are you based in Vancouver?",
-            "answer": "Yes — Bella is headquartered in Vancouver and stages listings for agents, developers and homeowners across BC, the rest of Canada and the US. Everything is ordered online, so it works the same for a Yaletown condo or a Langley detached home."
-          }
-        },
-        "q5": {
-          "type": "qa",
-          "settings": {
-            "question": "My photos were shot on a grey day and everything looks cold. Can you fix that?",
-            "answer": "That's a large part of what staging does here. Furniture, texture and colour put warmth into a room that overcast light strips out — and where the exterior needs help, day-to-dusk editing is available too."
-          }
-        },
-        "q6": {
-          "type": "qa",
-          "settings": {
-            "question": "Is this AI staging?",
-            "answer": "No. Every image is composed by hand by a professional interior designer. AI staging tends to invent details and repeat the same room across a market — on Vancouver price points, that's not a risk worth taking with a listing."
-          }
-        },
-        "q7": {
-          "type": "qa",
-          "settings": {
-            "question": "Can you stage presale and new construction units?",
-            "answer": "Yes. Completed but empty units are staged from photos like any vacant home. For homes that aren't built yet, 3D rendering from your drawings is the better fit."
-          }
-        },
-        "q8": {
-          "type": "qa",
-          "settings": {
-            "question": "What is the cheapest way to stage a house?",
-            "answer": "Virtual staging. You stage only the rooms that appear in the listing photos, pay once per photo from {price:virtual-staging}, and skip furniture rental, delivery and installation. New clients can also claim a US$40 voucher on our sign-up page."
+            "question": "Do I have to disclose virtual staging in BC?",
+            "answer": "Yes. BCFSA's Artificial Intelligence Guideline says licensees should label altered or enhanced photos so they don't mislead a buyer, and Rule 41 of the Real Estate Services Rules bans misleading advertising. On the Greater Vancouver MLS, which allows no text on listing images, put the disclosure in the public remarks and photo captions. Every Bella order includes disclosure guidance."
           }
         }
       },
@@ -147,31 +112,106 @@
         "q1",
         "q2",
         "q3",
-        "q4",
-        "q5",
-        "q6",
-        "q7",
-        "q8"
+        "q4"
       ],
       "settings": {
         "eyebrow": "Questions",
-        "heading": "Virtual staging Vancouver questions from agents",
+        "heading": "Virtual staging Vancouver FAQ",
         "open_first": true
       }
     },
     "work": {
       "type": "bella-portfolio",
       "blocks": {
+        "v1": {
+          "type": "project",
+          "settings": {
+            "name": "Yaletown condo · living and dining room",
+            "customer": "Agent listing · Yaletown",
+            "services": "Virtual staging",
+            "outcome": "Sold · 30 days on market",
+            "tag": "Before ⇄ After",
+            "before_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-living-dining-room-before.jpg?v=1795718432",
+            "after_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-living-dining-room-after.jpg?v=1795718432",
+            "alt": "Virtual staging before and after, living and dining room, Vancouver"
+          }
+        },
+        "v2": {
+          "type": "project",
+          "settings": {
+            "name": "East Vancouver condo · living and dining room",
+            "customer": "Agent listing · East Vancouver",
+            "services": "Virtual staging",
+            "outcome": "Sold · 21 days on market",
+            "tag": "Before ⇄ After",
+            "before_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-east-vancouver-living-dining-room-before.jpg?v=1795718432",
+            "after_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-east-vancouver-living-dining-room-after.jpg?v=1795718432",
+            "alt": "Virtual staging before and after, living and dining room, Vancouver"
+          }
+        },
+        "v3": {
+          "type": "project",
+          "settings": {
+            "name": "Yaletown condo · bedroom",
+            "customer": "Agent listing · Yaletown",
+            "services": "Virtual staging",
+            "outcome": "Sold · 30 days on market",
+            "tag": "Before ⇄ After",
+            "before_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-bedroom-before.jpg?v=1795718432",
+            "after_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-bedroom-after.jpg?v=1795718432",
+            "alt": "Virtual staging before and after, bedroom, Vancouver"
+          }
+        },
+        "v4": {
+          "type": "project",
+          "settings": {
+            "name": "East Vancouver condo · bedroom",
+            "customer": "Agent listing · East Vancouver",
+            "services": "Virtual staging",
+            "outcome": "Sold · 21 days on market",
+            "tag": "Before ⇄ After",
+            "before_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-east-vancouver-bedroom-before.jpg?v=1795718432",
+            "after_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-east-vancouver-bedroom-after.jpg?v=1795718432",
+            "alt": "Virtual staging before and after, bedroom, Vancouver"
+          }
+        },
+        "v5": {
+          "type": "project",
+          "settings": {
+            "name": "Yaletown condo · living room",
+            "customer": "Agent listing · Yaletown",
+            "services": "Virtual staging",
+            "outcome": "Sold · 30 days on market",
+            "tag": "Before ⇄ After",
+            "before_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-living-room-before.jpg?v=1795718432",
+            "after_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-living-room-after.jpg?v=1795718432",
+            "alt": "Virtual staging before and after, living room, Vancouver"
+          }
+        },
+        "v6": {
+          "type": "project",
+          "settings": {
+            "name": "East Vancouver condo · solarium office",
+            "customer": "Agent listing · East Vancouver",
+            "services": "Virtual staging",
+            "outcome": "Sold · 21 days on market",
+            "tag": "Before ⇄ After",
+            "before_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-east-vancouver-home-office-before.jpg?v=1795718432",
+            "after_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-east-vancouver-home-office-after.jpg?v=1795718432",
+            "alt": "Virtual staging before and after, home office, Vancouver"
+          }
+        },
         "w1": {
           "type": "project",
           "settings": {
             "name": "289 Drake St · Unit 706 dining",
-            "customer": "Brokerage · Vancouver",
+            "customer": "Brokerage · Downtown Vancouver",
             "services": "Virtual staging, 360° tour",
             "outcome": "Leased · 30 days",
             "tag": "Before ⇄ After",
             "before_url": "https://www.bellavirtual.com/cdn/shop/files/Unit_706_289_Drake_Street_Vancouver-dining_room-1.jpg?width=1200",
-            "after_url": "https://www.bellavirtual.com/cdn/shop/files/Unit_706_289_Drake_Street_Vancouver-dining_room-1_nhi_hb.jpg?width=1200"
+            "after_url": "https://www.bellavirtual.com/cdn/shop/files/Unit_706_289_Drake_Street_Vancouver-dining_room-1_nhi_hb.jpg?width=1200",
+            "alt": "Virtual staging before and after, dining room, Vancouver"
           }
         },
         "w2": {
@@ -183,90 +223,31 @@
             "outcome": "Vacant listing",
             "tag": "Before ⇄ After",
             "before_url": "https://www.bellavirtual.com/cdn/shop/files/Vancouver_-_Before.jpg?width=1200",
-            "after_url": "https://www.bellavirtual.com/cdn/shop/files/Vancouver_-_After.jpg?width=1200"
+            "after_url": "https://www.bellavirtual.com/cdn/shop/files/Vancouver_-_After.jpg?width=1200",
+            "alt": "Virtual staging before and after, living room, Vancouver"
           }
         }
       },
       "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
         "w1",
         "w2"
       ],
       "settings": {
-        "eyebrow": "Recent work",
-        "heading": "Recent Vancouver work.",
+        "eyebrow": "Real Vancouver listings",
+        "heading": "Before and after examples",
         "sub": true,
         "carousel": false,
-        "text": "Real listings staged by our designers. Hover or tap any project to see the room we started with.",
-        "cta_label": "Get started — from {price:virtual-staging} a photo",
+        "text": "Real Vancouver listings staged by our designers, including two condos that have since sold. Hover or tap any photo to see the empty room we started with.",
+        "cta_label": "Order virtual staging",
         "cta_url": "/products/virtual-staging",
         "look_label": "Browse 300+ furnished looks in the lookbook →",
         "look_url": "/pages/lookbook"
-      }
-    },
-    "compare": {
-      "type": "bella-included",
-      "blocks": {
-        "c1": {
-          "type": "item",
-          "settings": {
-            "icon": "note",
-            "title": "The price",
-            "text": "A home staging company typically bills a design fee plus monthly furniture rental — physical staging generally runs about $2,000–5,000 a month until the home sells. Bella virtual staging is {price:virtual-staging} a photo, paid once, whether the listing sells in a week or a season."
-          }
-        },
-        "c2": {
-          "type": "item",
-          "settings": {
-            "icon": "clock",
-            "title": "The timing",
-            "text": "No consultation visit, no installation day, no elevator booking and no pickup. Upload photos after checkout and designer-staged images come back in 24 to 48 hours, ready for the MLS."
-          }
-        },
-        "c3": {
-          "type": "item",
-          "settings": {
-            "icon": "sofa",
-            "title": "Vacant homes without a truck",
-            "text": "Empty rooms photograph smaller than they are. Staged photos show scale, layout and the living space a buyer is paying for — and a stale listing gets a fresh set of images without re-staging the home."
-          }
-        },
-        "c4": {
-          "type": "item",
-          "settings": {
-            "icon": "eraser",
-            "title": "Occupied or cluttered rooms",
-            "text": "Tenant-occupied, dated or mid-renovation rooms are digitally cleared first, then staged clean — so homeowners and landlords can stage without moving anything out."
-          }
-        },
-        "c5": {
-          "type": "item",
-          "settings": {
-            "icon": "swatch",
-            "title": "Styles to suit every property",
-            "text": "Choose from the Look Book — Contemporary, Modern Farmhouse, Scandinavian, Coastal, Mid-Century Modern, Traditional and Transitional — or let the designer customize the style to the property and neighbourhood."
-          }
-        },
-        "c6": {
-          "type": "item",
-          "settings": {
-            "icon": "shield",
-            "title": "Honest, disclosed images",
-            "text": "We add furniture and decor, never structural changes, and never use staging to hide a property's features or defects. Every order includes disclosure guidance so buyers know the rooms are virtually staged."
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "c5",
-        "c6"
-      ],
-      "settings": {
-        "eyebrow": "Virtual vs. physical",
-        "heading": "Virtual staging vs. a home staging company in Vancouver",
-        "text": "Physical staging and virtual staging do the same job: help potential buyers picture living in the home. Here is where they differ for Vancouver real estate agents, developers, homeowners and sellers."
       }
     },
     "included": {
@@ -334,15 +315,101 @@
         "heading": "Professional staging, priced per photo",
         "text": "One price per photo, no rental contract, the same guarantees on every listing."
       }
+    },
+    "pricing": {
+      "type": "bella-scope",
+      "settings": {
+        "eyebrow": "Per photo, paid once",
+        "heading": "Pricing",
+        "text": "One price per staged photo, with volume discounts applied automatically at checkout. Canadian clients see prices in CAD and US clients in USD. No subscription, no minimum, no furniture rental.",
+        "note": "Prices before tax. Every order includes unlimited revisions for two weeks, MLS-ready files and full usage rights.",
+        "col_type": "Photos in one order",
+        "col_price": "Discount",
+        "col_covers": "Per photo (CAD)",
+        "col_limit": "Per photo (USD)",
+        "col_ideal": "Example (CAD)"
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "title": "1–2 photos",
+            "price": "No discount",
+            "covers": "C$48.00",
+            "limit": "US$37.00",
+            "ideal": "2 photos: C$96"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "title": "3–5 photos",
+            "price": "5% off",
+            "covers": "C$45.60",
+            "limit": "US$35.15",
+            "ideal": "5 photos: C$228"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "title": "6–10 photos",
+            "price": "10% off",
+            "covers": "C$43.20",
+            "limit": "US$33.30",
+            "ideal": "8 photos: C$345.60"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "title": "11–20 photos",
+            "price": "15% off",
+            "covers": "C$40.80",
+            "limit": "US$31.45",
+            "ideal": "12 photos: C$489.60"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "title": "21+ photos",
+            "price": "20% off",
+            "covers": "C$38.40",
+            "limit": "US$29.60",
+            "ideal": "25 photos: C$960"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ]
+    },
+    "rules": {
+      "type": "bella-location",
+      "settings": {
+        "show_hero": false,
+        "city": "Vancouver",
+        "market_heading": "Is virtual staging allowed on the MLS in BC?",
+        "market_text": "<p><strong>Yes, as long as the staged photos are disclosed.</strong> Virtual staging is allowed on BC listings; what is not allowed is a photo that misleads a buyer. For a Vancouver listing, four things apply:</p><ul><li><strong>Label altered photos.</strong> The BC Financial Services Authority's <a href=\"https://www.bcfsa.ca/industry-resources/real-estate-professional-resources/knowledge-base/guidelines/artificial-intelligence-guideline\" target=\"_blank\" rel=\"noopener\">Artificial Intelligence Guideline</a> (February 2024) says it may be okay to virtually stage a house, but licensees \"should label photos or videos that have been altered and enhanced so you do not mislead a potential buyer.\"</li><li><strong>Never misrepresent the property.</strong> Section 41 of the <a href=\"https://www.bclaws.gov.bc.ca/civix/document/id/crbc/crbc/209_2021\" target=\"_blank\" rel=\"noopener\">Real Estate Services Rules</a> bars advertising a licensee knows, or reasonably ought to know, is false or misleading. Add furniture and decor only; leave walls, floors, fixtures, defects and the view as photographed.</li><li><strong>On the Greater Vancouver MLS, disclose in the remarks.</strong> The <a href=\"https://members.rebgv.org/news/Rules-of-Cooperation-Interactive-July-17-2023.pdf\" target=\"_blank\" rel=\"noopener\">Rules of Cooperation</a> shared by Greater Vancouver REALTORS, the Fraser Valley and Chilliwack boards (section 3.25, revised July 2023) allow only MLS-approved watermarks and no other text on listing images, so the \"virtually staged\" note belongs in the public remarks and photo captions, not on the photo.</li><li><strong>It is enforced.</strong> In <a href=\"https://www.bcfsa.ca/media/3822/download\" target=\"_blank\" rel=\"noopener\">Evans (Re), 2024 BCSRE 59</a>, BCFSA confirmed $6,000 in penalties ($5,000 under Rule 34 and $1,000 under Rule 41) against a licensee whose MLS photos were digitally altered without disclosure.</li></ul><p>A remarks line that works: \"Some photos are virtually staged; furniture and decor shown are digital and not included.\" Every Bella order includes disclosure guidance. This is general information, not legal advice; your managing broker and board have the final word. Other provinces: see our <a href=\"/pages/resources-mls-rules-canada\">Canadian disclosure guide</a>.</p>",
+        "local_heading": "Virtual staging for Vancouver condos, townhomes and detached homes",
+        "local_text": "<p>Designers stage clean contemporary for Yaletown, Coal Harbour and downtown towers, West Coast warmth for Kitsilano, Mount Pleasant and East Van character homes, and family looks for Burnaby, Richmond, North Vancouver and the suburbs. Compact floor plans get furnished to scale rather than flattered: in a market this expensive per square foot, buyers measure carefully, and staging that oversells a room loses the trust it was meant to build.</p><p>Our team works online, so there is no consultation to schedule: order, upload your photos and your designer handles the interior design, furniture and accessories. Files come back MLS-ready for Realtor.ca in 24 to 48 hours with disclosure guidance.</p><p>Volume discounts apply automatically: 5% at 3+ photos, 10% at 6+, 15% at 11+ and 20% at 21+.</p>",
+        "hoods": "Yaletown, Coal Harbour, Kitsilano, Mount Pleasant, East Vancouver, West End, Burnaby, Richmond, North Vancouver, Surrey",
+        "hoods_label": "Where we stage most"
+      }
     }
   },
   "order": [
     "loc",
-    "compare",
     "steps",
     "work",
+    "pricing",
+    "rules",
     "included",
-    "quote",
     "faq",
     "cta"
   ]

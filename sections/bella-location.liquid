@@ -28,6 +28,7 @@
   {%- endif -%}
 </section>
 {%- endif -%}
+{%- if section.settings.market_heading != blank or section.settings.local_heading != blank or section.settings.city != blank -%}
 <section class="loc-body">
   <div class="loc-grid">
     <div>
@@ -61,6 +62,7 @@
   </div>
   {%- endif -%}
 </section>
+{%- endif -%}
 
 {% schema %}
 {

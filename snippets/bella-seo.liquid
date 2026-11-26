@@ -142,7 +142,12 @@
   "description": {{ page_description | json }},
   {%- endif %}
   "provider": { "@id": {{ shop.secure_url | append: '/#organization' | json }} },
-  {%- if pg_area != blank and pg_area != page.title %}
+  {%- if pg_suffix contains 'loc-' %}
+  "serviceType": "Virtual staging",
+  {%- endif %}
+  {%- if pg_suffix == 'loc-vancouver' %}
+  "areaServed": { "@type": "City", "name": "Vancouver", "containedInPlace": { "@type": "AdministrativeArea", "name": "British Columbia, Canada" } }
+  {%- elsif pg_area != blank and pg_area != page.title %}
   "areaServed": {{ pg_area | json }}
   {%- else %}
   "areaServed": ["United States", "Canada"]
