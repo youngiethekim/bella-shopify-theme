@@ -23,17 +23,29 @@
 <meta name="twitter:description" content="{{ seo_desc | escape }}">
 {%- endif %}
 
+{%- liquid
+  assign org_id = shop.secure_url | append: '/#organization'
+  comment
+    Schema logo. Google shows it on a white background, so this is the black
+    "Bella Virtual" wordmark from Files (the checkout logo, and the logo setting
+    of the previous theme), served by the Shopify CDN as a 600x122 PNG.
+    shop.brand.logo is not set, and the header logo setting is empty.
+  endcomment
+  assign org_logo = shop.secure_url | append: '/cdn/shop/files/Bella_Virtual_Black_Logo_1.svg?width=600&format=png'
+  comment
+    Article bylines link here, and the schema author uses the same URL.
+  endcomment
+  assign about_url = shop.secure_url | append: '/pages/about-us'
+-%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": ["Organization", "ProfessionalService"],
-  "@id": {{ shop.secure_url | append: '/#organization' | json }},
+  "@id": {{ org_id | json }},
   "name": {{ shop.name | json }},
   "alternateName": ["Bella Virtual", "Bella Staging"],
   "url": {{ shop.secure_url | json }},
-  {%- if shop.brand.logo %}
-  "logo": {{ shop.brand.logo | image_url: width: 600 | prepend: 'https:' | json }},
-  {%- endif %}
+  "logo": {{ org_logo | json }},
   "foundingDate": "2017",
   "description": "Virtual staging, 3D rendering, floor plans, 3D furniture modeling and photo editing — designed by hand, never AI.",
   {%- if settings.company_phone != blank %}
@@ -62,6 +74,35 @@
   ]
 }
 </script>
+
+{%- comment -%}
+  The core virtual staging service, on the homepage and its own order page only.
+  Description is the order page's own meta description; areaServed matches the
+  Organization. No offers here: prices come from the Product node on that page.
+{%- endcomment -%}
+{%- liquid
+  assign vs_service = false
+  if request.page_type == 'index'
+    assign vs_service = true
+  elsif request.page_type == 'product' and product.handle == 'virtual-staging'
+    assign vs_service = true
+  endif
+-%}
+{%- if vs_service %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": {{ shop.secure_url | append: '/#virtual-staging' | json }},
+  "name": "Virtual Staging",
+  "serviceType": "Virtual staging",
+  "provider": { "@id": {{ org_id | json }} },
+  "url": {{ shop.secure_url | append: '/products/virtual-staging' | json }},
+  "description": "Designer virtual staging for real estate listings, composed by real interior designers rather than AI.",
+  "areaServed": ["United States", "Canada"]
+}
+</script>
+{%- endif %}
 
 {%- if request.page_type == 'page' and page %}
 {%- liquid
@@ -201,13 +242,16 @@
   {%- if page_description != blank %}
   "description": {{ page_description | json }},
   {%- endif %}
-  {%- comment -%} A byline like "Bella Virtual 3D Team" is the studio, not a person. {%- endcomment -%}
+  {%- comment -%}
+    A byline like "Bella Virtual 3D Team" is the studio, not a person. Name and URL
+    match the visible byline in sections/main-article.liquid.
+  {%- endcomment -%}
   {%- if article.author == blank or article.author contains 'Bella' %}
-  "author": { "@type": "Organization", "name": {{ article.author | default: shop.name | json }}, "url": {{ shop.secure_url | json }} },
+  "author": { "@type": "Organization", "name": {{ article.author | default: shop.name | json }}, "url": {{ about_url | json }} },
   {%- else %}
-  "author": { "@type": "Person", "name": {{ article.author | json }} },
+  "author": { "@type": "Person", "name": {{ article.author | json }}, "url": {{ about_url | json }} },
   {%- endif %}
-  "publisher": { "@type": "Organization", "name": {{ shop.name | json }}, "url": {{ shop.secure_url | json }} },
+  "publisher": { "@type": "Organization", "@id": {{ org_id | json }}, "name": {{ shop.name | json }}, "url": {{ shop.secure_url | json }}, "logo": { "@type": "ImageObject", "url": {{ org_logo | json }} } },
   "mainEntityOfPage": {{ shop.secure_url | append: article.url | json }},
   "url": {{ shop.secure_url | append: article.url | json }}
 }

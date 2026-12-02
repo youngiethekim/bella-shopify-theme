@@ -328,8 +328,10 @@ Organization and Website Schema Markup
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": {{ shop.secure_url | append: '/#website' | json }},
     "name": {{ shop.name | json }},
     "url": "{{ shop.secure_url }}",
+    "publisher": { "@id": {{ shop.secure_url | append: '/#organization' | json }} },
     "potentialAction": {
       "@type": "SearchAction",
       "query-input": "required name=query",
