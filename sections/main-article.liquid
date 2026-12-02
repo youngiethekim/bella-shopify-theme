@@ -4,8 +4,19 @@
     <a href="{{ blog.url }}">{{ blog.title }}</a> ·
     {{ article.title | truncate: 40 }}
   </nav>
-  <p class="micro">{{ article.published_at | date: '%B %-d, %Y' }}{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
   <h1>{{ article.title }}</h1>
+  {%- liquid
+    comment
+      Byline and dates under the title. Name, URL and dates come from the same
+      values as the Article schema in snippets/bella-seo.liquid (author,
+      datePublished, dateModified), so the two always match.
+    endcomment
+    assign art_byline = article.author | default: shop.name
+    assign art_published = article.published_at | date: '%B %-d, %Y'
+    assign art_updated = article.updated_at | default: article.published_at | date: '%B %-d, %Y'
+    assign art_updated_iso = article.updated_at | default: article.published_at | date: '%Y-%m-%d'
+  -%}
+  <p class="micro art-meta">By <a href="{{ shop.secure_url }}/pages/about-us">{{ art_byline | escape }}</a> · {% if art_published != art_updated %}Published {{ art_published }} · {% endif %}Last updated: <time datetime="{{ art_updated_iso }}">{{ art_updated }}</time></p>
   {%- if article.image -%}
     <img src="{{ article.image | image_url: width: 1400 }}" alt="{{ article.image.alt | default: article.title | escape }}" style="width:100%;border-radius:14px;margin:18px 0 26px" width="1400" height="930">
   {%- endif -%}
