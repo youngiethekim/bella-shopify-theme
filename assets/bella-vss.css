@@ -424,3 +424,14 @@
   .vss *,.vss *::before,.vss *::after{transition:none !important}
 }
 
+
+/* Small-screen polish */
+@media(max-width:640px){
+  .vss-hero__proof{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:11px 26px;letter-spacing:.13em}
+  .vss-hero__proof li{padding-right:0;margin-right:0;border-right:0;align-items:flex-start;line-height:1.45}
+  .vss-hero__proof li:first-child,.vss-hero__proof li:nth-child(4){grid-column:1 / -1}
+  .vss-quote__by{display:block}
+  .vss-quote__by > *{display:block}
+  .vss-quote__by > * + *{margin-top:3px}
+  .vss-quote__by > * + *::before{display:none}
+}
