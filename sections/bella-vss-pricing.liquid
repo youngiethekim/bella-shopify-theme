@@ -89,7 +89,7 @@
           <dd><b data-vss-total>{{ on_total | money | strip_html }}</b> <small>{{ code }}</small></dd>
         </div>
       </dl>
-      <p class="vss-calc__note" data-vss-note>{% if on_save > 0 %}You save {{ on_save | money | strip_html }} {{ code }} on this order. {% endif %}{{ section.settings.calc_note }}</p>
+      <p class="vss-calc__note"><strong data-vss-note>{% if on_save > 0 %}You save {{ on_save | money | strip_html }} {{ code }} on this order.{% endif %}</strong> {{ section.settings.calc_note }}</p>
 
       <div class="vss-calc__foot">
         <a class="vss-btn" href="{{ section.settings.cta_link | default: '/products/virtual-staging' }}">
