@@ -1,0 +1,71 @@
+<section class="vss vss-studio vss-sec" id="{{ section.settings.anchor | default: 'studio' | handle }}">
+  <div class="vss-wrap">
+    <header class="vss-head">
+      <div class="vss-head__main">
+        <p class="vss-kicker">{% if section.settings.number != blank %}<i>{{ section.settings.number }}</i>{% endif %}<span class="vss-kicker__rule"></span>{{ section.settings.eyebrow }}</p>
+        <h2 class="vss-h2">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.text != blank -%}
+        <p class="vss-head__text">{% render 'bella-vss-copy', text: section.settings.text %}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="vss-studio__grid">
+      {%- if section.settings.image != blank -%}
+        {%- liquid
+          assign st_img = section.settings.image
+          assign st_base = st_img | split: '?' | first
+        -%}
+        <figure class="vss-studio__media">
+          {%- if st_img contains '//' -%}
+            <img src="{{ st_base }}?width=1200" srcset="{{ st_base }}?width=600 600w, {{ st_base }}?width=1000 1000w, {{ st_base }}?width=1600 1600w" sizes="(min-width: 961px) 38vw, 100vw" alt="{{ section.settings.image_alt | escape }}" loading="lazy" decoding="async" width="1600" height="1200">
+          {%- else -%}
+            <img src="{{ st_img | asset_img_url: '1200x' }}" srcset="{{ st_img | asset_img_url: '600x' }} 600w, {{ st_img | asset_img_url: '1000x' }} 1000w, {{ st_img | asset_img_url: '1600x' }} 1600w" sizes="(min-width: 961px) 38vw, 100vw" alt="{{ section.settings.image_alt | escape }}" loading="lazy" decoding="async" width="1600" height="1200">
+          {%- endif -%}
+          {%- if section.settings.image_caption != blank -%}
+            <figcaption>{{ section.settings.image_caption }}</figcaption>
+          {%- endif -%}
+        </figure>
+      {%- endif -%}
+      <ol class="vss-studio__list">
+        {%- for block in section.blocks -%}
+          <li class="vss-studio__item" {{ block.shopify_attributes }}>
+            <span class="vss-studio__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <div>
+              <h3>{{ block.settings.title }}</h3>
+              <p>{% render 'bella-vss-copy', text: block.settings.text %}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VSS · Studio (dark)",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "studio" },
+    { "type": "text", "id": "number", "label": "Section number", "default": "04" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The studio" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Staged by interior designers, not generated" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "text", "id": "image", "label": "Image", "info": "A theme asset filename or a Shopify Files URL." },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "image_caption", "label": "Image caption" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Inclusion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "A designer on every photo" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "VSS · Studio (dark)" }]
+}
+{% endschema %}

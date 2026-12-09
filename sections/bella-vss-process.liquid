@@ -1,0 +1,50 @@
+<section class="vss vss-process vss-sec" id="{{ section.settings.anchor | default: 'turnaround' | handle }}">
+  <div class="vss-wrap">
+    <header class="vss-head">
+      <div class="vss-head__main">
+        <p class="vss-kicker">{% if section.settings.number != blank %}<i>{{ section.settings.number }}</i>{% endif %}<span class="vss-kicker__rule"></span>{{ section.settings.eyebrow }}</p>
+        <h2 class="vss-h2">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.text != blank -%}
+        <p class="vss-head__text">{% render 'bella-vss-copy', text: section.settings.text %}</p>
+      {%- endif -%}
+    </header>
+
+    <ol class="vss-steps">
+      {%- for block in section.blocks -%}
+        <li class="vss-step{% if block.settings.highlight %} vss-step--hot{% endif %}" {{ block.shopify_attributes }}>
+          <span class="vss-step__when">{{ block.settings.when }}</span>
+          <h3 class="vss-step__title">{{ block.settings.title }}</h3>
+          <p class="vss-step__text">{% render 'bella-vss-copy', text: block.settings.text %}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VSS · Turnaround",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "turnaround" },
+    { "type": "text", "id": "number", "label": "Section number", "default": "03" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Turnaround" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Staged photos back in 24 to 48 hours" },
+    { "type": "textarea", "id": "text", "label": "Intro" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "when", "label": "When", "default": "Step 1" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Order and upload" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight (the 24–48 hour window)", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "VSS · Turnaround" }]
+}
+{% endschema %}

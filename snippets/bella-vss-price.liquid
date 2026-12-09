@@ -1,0 +1,29 @@
+{%- comment -%}
+  Virtual staging price per photo, in cents, for one currency.
+
+  Liquid only knows the visitor's own currency, so a page that quotes both
+  the US and the Canadian price needs a reference figure for the other one.
+  The visitor's currency is always read live from the product; the reference
+  figures below are used only for the currency the visitor is NOT shopping in.
+  If the per-photo price changes, change the two numbers here and every
+  section of the virtual staging services page follows.
+
+  Accepts:
+    currency - 'USD' or 'CAD'
+
+  {%- capture usd_cents -%}{%- render 'bella-vss-price', currency: 'USD' -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign vss_ref_usd = 3700
+  assign vss_ref_cad = 4800
+
+  assign vss_live = all_products['virtual-staging'].price_min
+  assign vss_out = vss_ref_usd
+  if currency == 'CAD'
+    assign vss_out = vss_ref_cad
+  endif
+  if cart.currency.iso_code == currency and vss_live > 0
+    assign vss_out = vss_live
+  endif
+  echo vss_out
+-%}

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Prints copy for the virtual staging services page.
+
+  On top of the site-wide {price:handle} tokens (see bella-copy), it resolves:
+    {vs-usd}  the per-photo price in US dollars, e.g. US$37
+    {vs-cad}  the per-photo price in Canadian dollars, e.g. C$48
+  so a sentence can state both prices to every visitor without typing either.
+
+  Accepts:
+    text - the setting value to print. Any type.
+
+  {% render 'bella-vss-copy', text: section.settings.lede %}
+{%- endcomment -%}
+{%- liquid
+  assign vss_text = text
+  if vss_text contains '{vs-'
+    capture vss_usd
+      render 'bella-vss-price', currency: 'USD'
+    endcapture
+    capture vss_cad
+      render 'bella-vss-price', currency: 'CAD'
+    endcapture
+    assign vss_usd_txt = vss_usd | strip | plus: 0 | money_without_trailing_zeros | strip_html | prepend: 'US'
+    assign vss_cad_txt = vss_cad | strip | plus: 0 | money_without_trailing_zeros | strip_html | prepend: 'C'
+    assign vss_text = vss_text | replace: '{vs-usd}', vss_usd_txt | replace: '{vs-cad}', vss_cad_txt
+  endif
+  render 'bella-copy', text: vss_text
+-%}
