@@ -51,8 +51,8 @@
         "ghost_label": "",
         "badge": "Virtual staging for agents, brokerages & builders",
         "heading": "Virtual Staging & 3D Rendering for Real Estate",
-        "heading_em": "in the US and Canada.",
-        "subtext": "Bella is the visual marketing department for real estate professionals: virtual home staging services, 3D rendering, floor plans and photo editing, handled by real interior designers. Everything your listing needs to sell, MLS-ready in 24 to 48 hours, from {price:virtual-staging} a photo."
+        "heading_em": "across Canada and the US.",
+        "subtext": "Bella is the visual marketing department for real estate professionals across Canada and the US: virtual home staging services, 3D rendering, floor plans and photo editing, handled by real interior designers. Everything your listing needs to sell, MLS-ready in 24 to 48 hours, from {price:virtual-staging} a photo."
       }
     },
     "trust": {
@@ -588,8 +588,8 @@
         "q7": {
           "type": "qa",
           "settings": {
-            "question": "Where do you work?",
-            "answer": "Most of our work is with agents, brokerages, and builders across the United States and Canada, and we take listings internationally on request."
+            "question": "Do you offer virtual staging in Canada?",
+            "answer": "Yes. Bella is a virtual staging company based in Vancouver, and we stage listings for agents, brokerages and builders across Canada, including Vancouver, Toronto and Montreal, as well as across the United States. Virtual staging in Canada is C$48 a photo (US$37 in the US), with the same 24 to 48 hour turnaround and volume discounts. We take listings internationally on request."
           }
         },
         "q8": {
@@ -651,6 +651,7 @@
       },
       "block_order": [
         "q1",
+        "q7",
         "q13",
         "q8",
         "q2",
@@ -663,8 +664,7 @@
         "q10",
         "q11",
         "q12",
-        "q15",
-        "q7"
+        "q15"
       ],
       "settings": {
         "heading": "Virtual staging services: what agents ask before they order."

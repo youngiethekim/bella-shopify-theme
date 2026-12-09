@@ -40,6 +40,10 @@
   {%- if template.name == 'list-collections' -%}
     <meta name="robots" content="noindex,follow">
   {%- endif -%}
+  {%- comment -%} /zh/ (and any other non-primary locale) serves untranslated English copies under lang=zh-CN with self-canonicals and no hreflang: keep them out of the index. {%- endcomment -%}
+  {%- unless request.locale.primary -%}
+    <meta name="robots" content="noindex,follow">
+  {%- endunless -%}
   {%- if request.page_type == 'index' -%}
     <link rel="preload" as="image" href="{{ 'hero-before.jpg' | asset_url }}" fetchpriority="high">
   {%- endif -%}
