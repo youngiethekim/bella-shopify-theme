@@ -116,7 +116,6 @@
   .vss-hero__media .vss-ba__tag--l{left:14px}
   .vss-hero__media .vss-ba__tag--r{right:14px}
   .vss-hero__cap{padding:44px 14px 13px;font-size:10px;letter-spacing:.14em}
-  .vss-hero__proof li{padding-right:12px;margin-right:12px}
 }
 @media(max-width:520px){
   .vss-hero__cta .vss-btn{width:100%;justify-content:space-between}
