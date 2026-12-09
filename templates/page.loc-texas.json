@@ -12,9 +12,9 @@
     "loc": {
       "type": "bella-location",
       "settings": {
-        "eyebrow": "Virtual staging for Texas home builders",
-        "heading": "Virtual Staging for Home Builders in Texas",
-        "lede": "Virtual staging for home builders is the digital furnishing of new construction photos: an interior designer places furniture and decor into photos of empty spec homes, quick move-ins and model plans, so prospective buyers can see how each room lives. Bella's designers stage Texas builder inventory in 24 to 48 hours, from {price:virtual-staging} a photo, and our 3D artists render the homes you haven't built yet from your plans.",
+        "eyebrow": "Online virtual staging · Texas home builders",
+        "heading": "Virtual Staging Texas for Home Builders and New Construction",
+        "lede": "Virtual staging in Texas, done online: an interior designer places furniture and decor into photos of empty spec homes, quick move-ins and model plans, so prospective buyers can see how each room lives — no furniture is delivered and no model home needs furnishing. Bella's designers stage Texas builder inventory in 24 to 48 hours, from {price:virtual-staging} a photo, and our 3D artists render the homes you haven't built yet from your plans.",
         "cta_label": "Stage a spec home — from {price:virtual-staging}",
         "cta_link": "/products/virtual-staging",
         "alt_label": "3D renderings from your plans",
@@ -506,6 +506,35 @@
         "text": "Virtual staging, 3D renderings and marketing for new construction in Texas and Florida.",
         "menu": "related-home-builders"
       }
+    },
+    "case_study": {
+      "type": "bella-case-rows",
+      "blocks": {
+        "case_1": {
+          "type": "case",
+          "settings": {
+            "image_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/sold-ara-terrace.jpg?width=1000",
+            "sub": "Sold listing · Cottage Grove, Houston",
+            "name": "2709 Arabelle Grove, Houston",
+            "text": "A three-story, four-bedroom house in a gated community in Houston’s 77007 zip code. Bella virtually staged two photos of the empty roof deck with outdoor furniture, ordered the day before the listing. Listed April 23, 2026 at $625,000, under contract May 9 and sold June 12 for $615,000. <a href=\"/blogs/news/sold-2709-arabelle-grove-houston-virtual-staging\">Read the full case study &rarr;</a>",
+            "stat1": "2|roof-deck photos staged",
+            "stat2": "16 days|listing to contract",
+            "stat3": "",
+            "quote": "",
+            "quote_by": ""
+          }
+        }
+      },
+      "block_order": [
+        "case_1"
+      ],
+      "settings": {
+        "eyebrow": "Local case study",
+        "heading": "Virtual staging case study: Houston",
+        "sub": true,
+        "text": "A real listing Bella virtually staged, with the before and after and the public sale record.",
+        "note": "Sale details come from public listing and sale records, as reported in the full case study. We don’t claim staging alone sold the home: price, location and the agent’s marketing matter most."
+      }
     }
   },
   "order": [
@@ -514,6 +543,7 @@
     "compare",
     "steps",
     "work",
+    "case_study",
     "included",
     "quote",
     "faq",

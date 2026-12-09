@@ -13,8 +13,8 @@
       "type": "bella-location",
       "settings": {
         "eyebrow": "Virtual staging & 3D rendering · Florida",
-        "heading": "Virtual Staging for Home Builders: Florida New Construction & Listings",
-        "lede": "Virtual staging is a digital marketing technique for real estate: a designer adds furniture and décor to photos of empty or cleared rooms so potential buyers can visualize the space, with no furniture delivered to the property. Bella's designers stage Florida new construction, spec homes and model homes for home builders and developers — and listings for agents — in 24 to 48 hours, from {price:virtual-staging} a photo, and render homes that aren't built yet from your plans.",
+        "heading": "Virtual Staging Florida: Home Builders, New Construction & Listings",
+        "lede": "Virtual staging in Florida, done online: a designer adds furniture and décor to photos of empty or cleared rooms so potential buyers can visualize the space, with no furniture delivered to the property. Bella's designers stage Florida new construction, spec homes and model homes for home builders and developers — and listings for agents — in 24 to 48 hours, from {price:virtual-staging} a photo, and render homes that aren't built yet from your plans.",
         "cta_label": "Stage my listing — from {price:virtual-staging}",
         "cta_link": "/products/virtual-staging",
         "alt_label": "3D renderings for builders",
@@ -485,6 +485,35 @@
         "text": "Virtual staging, 3D renderings and marketing for new construction in Texas and Florida.",
         "menu": "related-home-builders"
       }
+    },
+    "case_study": {
+      "type": "bella-case-rows",
+      "blocks": {
+        "case_1": {
+          "type": "case",
+          "settings": {
+            "image_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/sold-1709-rio-vista-drive-fort-pierce-living-virtually-staged-before-and-after.jpg?width=1000",
+            "sub": "Sold listing · Treasure Coast",
+            "name": "1709 Rio Vista Drive, Fort Pierce",
+            "text": "A renovated 1977 canal-front ranch in Surfside on Hutchinson Island, with a screened pool and 100 feet of seawall. Bella virtually staged 14 photos of the empty house, ordered July 14, 2026, four days before it listed. Listed July 18 at $1,325,000 and sold August 31 for $1,300,000. <a href=\"/blogs/news/sold-1709-rio-vista-drive-fort-pierce-virtual-staging\">Read the full case study &rarr;</a>",
+            "stat1": "14|photos virtually staged",
+            "stat2": "98.1%|of asking price",
+            "stat3": "About 6 weeks|on the market",
+            "quote": "",
+            "quote_by": ""
+          }
+        }
+      },
+      "block_order": [
+        "case_1"
+      ],
+      "settings": {
+        "eyebrow": "Local case study",
+        "heading": "Virtual staging case study: Fort Pierce",
+        "sub": true,
+        "text": "A real listing Bella virtually staged, with the before and after and the public sale record.",
+        "note": "Sale details come from public listing and sale records, as reported in the full case study. We don’t claim staging alone sold the home: price, location and the agent’s marketing matter most."
+      }
     }
   },
   "order": [
@@ -494,6 +523,7 @@
     "compare",
     "steps",
     "work",
+    "case_study",
     "included",
     "quote",
     "faq",

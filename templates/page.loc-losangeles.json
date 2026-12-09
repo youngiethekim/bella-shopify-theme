@@ -12,9 +12,9 @@
     "loc": {
       "type": "bella-location",
       "settings": {
-        "eyebrow": "Virtual staging near you",
+        "eyebrow": "Online virtual staging · Los Angeles",
         "heading": "Virtual Staging Los Angeles, CA",
-        "lede": "Virtual staging is digital home staging for listing photos: an interior designer places realistic 3D furniture and decor into photos of empty rooms, so buyers can see scale, flow and lifestyle before they tour. LA listings sell a lifestyle before they sell square footage, and Bella's Los Angeles virtual staging — plus day-to-twilight editing — comes back in 24 to 48 hours, from {price:virtual-staging} a photo.",
+        "lede": "Virtual staging in Los Angeles, done online: Bella's interior designers place realistic 3D furniture and decor into photos of your empty rooms, so buyers can see scale, flow and lifestyle before they tour. We stage the photos, not the house — nothing is rented, delivered or installed. LA listings sell a lifestyle before they sell square footage, and Bella's Los Angeles virtual staging — plus day-to-twilight editing — comes back in 24 to 48 hours, from {price:virtual-staging} a photo.",
         "cta_label": "Stage my listing — from {price:virtual-staging}",
         "cta_link": "/products/virtual-staging",
         "alt_label": "Browse the lookbook",
@@ -391,6 +391,35 @@
         "heading": "Professional staging, priced per photo",
         "text": "One price per photo, no rental contract, the same guarantees on every listing."
       }
+    },
+    "case_study": {
+      "type": "bella-case-rows",
+      "blocks": {
+        "case_1": {
+          "type": "case",
+          "settings": {
+            "image_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/sold-hol-game-room.jpg?width=1000",
+            "sub": "Sold listing · Hollywood Hills, Los Angeles",
+            "name": "2356 Hollyridge Drive, Los Angeles",
+            "text": "A gated 1924 hillside house between Beachwood and Bronson canyons, first listed with the seller's furniture. Before the relaunch, Bella cleared the furnished rooms in the photos and restaged them, ordered July 29, 2026. Relisted August 3 at $3,995,000, pending September 11 and sold October 23 for $3,680,000. <a href=\"/blogs/news/sold-2356-hollyridge-drive-los-angeles-virtual-staging\">Read the full case study &rarr;</a>",
+            "stat1": "39 days|relisting to pending",
+            "stat2": "$3,680,000|sold October 23, 2026",
+            "stat3": "",
+            "quote": "",
+            "quote_by": ""
+          }
+        }
+      },
+      "block_order": [
+        "case_1"
+      ],
+      "settings": {
+        "eyebrow": "Local case study",
+        "heading": "Virtual staging case study: Hollywood Hills",
+        "sub": true,
+        "text": "A real listing Bella virtually staged, with the before and after and the public sale record.",
+        "note": "Sale details come from public listing and sale records, as reported in the full case study. We don’t claim staging alone sold the home: price, location and the agent’s marketing matter most."
+      }
     }
   },
   "order": [
@@ -398,6 +427,7 @@
     "compare",
     "steps",
     "work",
+    "case_study",
     "included",
     "quote",
     "faq",

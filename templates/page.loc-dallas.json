@@ -13,8 +13,8 @@
       "type": "bella-location",
       "settings": {
         "eyebrow": "Virtual staging & 3D rendering · Dallas–Fort Worth",
-        "heading": "Virtual Staging for Home Builders: Dallas–Fort Worth",
-        "lede": "Virtual staging is a digital marketing technique for real estate — the process of adding furniture and decor to listing photos: an interior designer furnishes empty or cleared rooms in the image so buyers can judge scale and layout, without any physical furniture entering the house. Bella's designers stage new construction, spec homes and model-plan builds for DFW home builders — and listings for agents — in 24 to 48 hours, from {price:virtual-staging} a photo, and render homes that aren't built yet from your plans.",
+        "heading": "Virtual Staging Dallas–Fort Worth for Home Builders",
+        "lede": "Virtual staging in Dallas–Fort Worth, done online: an interior designer furnishes the photos of empty or cleared rooms so buyers can judge scale and layout, without any physical furniture entering the house. Bella's designers stage new construction, spec homes and model-plan builds for DFW home builders — and listings for agents — in 24 to 48 hours, from {price:virtual-staging} a photo, and render homes that aren't built yet from your plans.",
         "cta_label": "Stage my listing — from {price:virtual-staging}",
         "cta_link": "/products/virtual-staging",
         "alt_label": "3D renderings for builders",
@@ -360,7 +360,7 @@
       ],
       "settings": {
         "eyebrow": "Virtual vs. physical staging",
-        "heading": "Dallas home staging: virtual vs. a physical staging company",
+        "heading": "Dallas virtual staging vs. a physical staging company",
         "text": "Physical staging and virtual staging do the same job: help potential buyers picture living in the home. Here is how they compare for Dallas builders, agents, investors and home sellers."
       }
     },
@@ -553,6 +553,35 @@
         "text": "Virtual staging, 3D renderings and marketing for new construction in Texas and Florida.",
         "menu": "related-home-builders"
       }
+    },
+    "case_study": {
+      "type": "bella-case-rows",
+      "blocks": {
+        "case_1": {
+          "type": "case",
+          "settings": {
+            "image_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/661CapellaCt-608-Great_Room_02_completed.jpg?width=1000",
+            "sub": "Highland Homes new construction · Prosper, DFW",
+            "name": "661 Capella Court, Prosper",
+            "text": "A 4,240 sq ft Highland Homes spec home built in 2025 that had been on the market for about a year. Bella virtually staged the listing photos, ordered May 7, 2026. The home went under contract a week later, came off the market May 14 and closed June 15 at $1,240,000. New-construction pricing, incentives and the builder’s sales team all played a part. <a href=\"/blogs/news/virtually-staging-661-capella-court-helping-buyers-see-the-possibilities\">Read the full case study &rarr;</a>",
+            "stat1": "1 week|staging order to contract",
+            "stat2": "$1,240,000|closed June 15, 2026",
+            "stat3": "",
+            "quote": "",
+            "quote_by": ""
+          }
+        }
+      },
+      "block_order": [
+        "case_1"
+      ],
+      "settings": {
+        "eyebrow": "Local case study",
+        "heading": "Virtual staging case study: Prosper",
+        "sub": true,
+        "text": "A real listing Bella virtually staged, with the before and after and the public sale record.",
+        "note": "Sale details come from public listing and sale records, as reported in the full case study. We don’t claim staging alone sold the home: price, location and the agent’s marketing matter most."
+      }
     }
   },
   "order": [
@@ -562,6 +591,7 @@
     "compare",
     "steps",
     "work",
+    "case_study",
     "included",
     "quote",
     "faq",

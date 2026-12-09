@@ -12,9 +12,9 @@
     "loc": {
       "type": "bella-location",
       "settings": {
-        "eyebrow": "Virtual staging near you",
+        "eyebrow": "Online virtual staging · Washington DC",
         "heading": "Virtual Staging Washington DC",
-        "lede": "Virtual staging is a digital marketing technique for real estate: an interior designer places 3D models of furniture and decor into photos of empty rooms or an occupied home so buyers can imagine living there, with no physical furniture delivered. DC's professional buyers decide on their phones, so Bella's designers stage Washington-area listings in 24 to 48 hours, from {price:virtual-staging} a photo.",
+        "lede": "Virtual staging in Washington DC, done online: an interior designer places 3D furniture and decor into photos of empty rooms or an occupied home so buyers can imagine living there — no physical furniture is rented, delivered or installed. DC's professional buyers decide on their phones, so Bella's designers stage Washington-area listings in 24 to 48 hours, from {price:virtual-staging} a photo.",
         "cta_label": "Stage my listing — from {price:virtual-staging}",
         "cta_link": "/products/virtual-staging",
         "alt_label": "Browse the lookbook",
@@ -22,7 +22,7 @@
         "city": "Washington DC",
         "market_heading": "Why virtual staging matters in the DC market",
         "market_text": "<p>Washington turns over constantly — administrations, postings and contracts move people in and out on fixed timelines, which makes DC buyers decisive and photo-driven. A rowhouse in Capitol Hill or a condo in Navy Yard gets judged in a commute-length scroll; home staging is what stops the thumb.</p><p>The stock splits between historic rowhouses with formal, narrow rooms and new glass condos with open plans that photograph empty as bare concrete. Both need furniture to make the floor plan legible — one to modernize the traditional, the other to humanize the new.</p><p>DC's relocation clock is the practical argument. A buyer arriving for a fixed-term posting is house-hunting inside a few weeks and often from another city entirely, which means the listing has to be photograph-ready the day it goes live rather than a week later once a stager has been scheduled.</p><p>97% of buyers use the internet in their home search (NAR), and in a competitive market like DC the listing photos decide which homes get a lunch-break tour. Empty rooms photograph smaller than they are, and staged homes tend to draw more clicks, views and showing requests. That's why real estate virtual staging is widely used on vacant homes, investment properties and luxury properties across the District, Maryland and Northern Virginia — it helps buyers visualize a future home without the cost of physical furniture.</p>",
-        "local_heading": "Washington home staging, done virtually for each buyer",
+        "local_heading": "Washington DC virtual staging, styled for each buyer",
         "local_text": "<p>Designers stage period-aware for Capitol Hill, Georgetown and Logan Circle rowhouses, clean modern for Navy Yard and NoMa condos, and family transitional for Bethesda, Arlington and Alexandria.</p><p>Formal rowhouse rooms get furniture that respects the architecture rather than fighting it — the mouldings and proportions are part of what the buyer is paying for, and staging should make them read better, not bury them.</p><p>Tell us the target demographic and a design style — or let the designer choose furniture styles for the neighborhood. Every image comes back Bright MLS-ready with disclosure guidance, and volume discounts apply automatically: 5% at 3+ photos, 10% at 6+, 15% at 11+ and 20% at 21+, for investors and builders with several vacant properties.</p>",
         "hoods_label": "Where we stage most",
         "hoods": "Capitol Hill, Georgetown, Logan Circle, Navy Yard, NoMa, Shaw, Petworth, Bethesda, Arlington, Alexandria"
@@ -313,12 +313,42 @@
         "heading": "Professional staging, priced per photo",
         "text": "One price per photo, no rental contract and the same guarantees on every Washington-area listing."
       }
+    },
+    "case_study": {
+      "type": "bella-case-rows",
+      "blocks": {
+        "case_1": {
+          "type": "case",
+          "settings": {
+            "image_url": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/sold-blm-living-room.jpg?width=1000",
+            "sub": "Sold listing · Columbia Heights, DC",
+            "name": "1451 Belmont Street NW #207, The Fedora",
+            "text": "A two-bedroom condo in a 2006 building. Bella staged seven photos, ordered September 28, 2026, three days before it listed. Listed October 1 at $650,000, under contract October 20 and closed November 4 at $615,000. TTR Sotheby’s International Realty had the listing. <a href=\"/blogs/news/sold-1451-belmont-street-nw-207-washington-dc-virtual-staging\">Read the full case study &rarr;</a>",
+            "stat1": "7|photos virtually staged",
+            "stat2": "19 days|listing to contract",
+            "stat3": "",
+            "quote": "",
+            "quote_by": ""
+          }
+        }
+      },
+      "block_order": [
+        "case_1"
+      ],
+      "settings": {
+        "eyebrow": "Local case study",
+        "heading": "Virtual staging case study: Columbia Heights",
+        "sub": true,
+        "text": "A real listing Bella virtually staged, with the before and after and the public sale record.",
+        "note": "Sale details come from public listing and sale records, as reported in the full case study. We don’t claim staging alone sold the home: price, location and the agent’s marketing matter most."
+      }
     }
   },
   "order": [
     "loc",
     "compare",
     "steps",
+    "case_study",
     "included",
     "quote",
     "faq",
