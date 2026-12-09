@@ -14,7 +14,7 @@ Title and Description
 {%- assign booster_config = shop.metafields.booster_apps_seo.config.value -%}
 {%- if template.name == 'index' or template == "index" -%}
   {%- comment -%} Audit fix 9: home title names the two head services. {%- endcomment -%}
-  {%- assign booster_title = 'Virtual Staging Services & 3D Rendering | Bella Virtual' -%}
+  {%- assign booster_title = 'Virtual Staging & 3D Rendering, Canada & US | Bella Virtual' -%}
   {%- assign booster_desc = booster_config.index_desc -%}
   {%- assign baType = 'shop' -%}
 {%- elsif template.name == 'product' or template == 'product' -%}
@@ -349,7 +349,7 @@ Organization and Website Schema Markup
     "brand": {"@type": "Brand","name": {{ product.vendor | json }}},
     "sku": "{{ product.selected_or_first_available_variant.sku }}",
     "mpn": "{{ product.selected_or_first_available_variant.barcode }}",
-    "description": {{ product.description | strip_html | json }},
+    "description": {{ product.description | strip_html | strip | truncate: 4900 | json }},
     "url": "{{ shop.secure_url }}{{ product.url }}",
     {%- if product.featured_image -%}
     {%- assign image_size = product.featured_image.width | append: 'x' -%}
@@ -373,6 +373,7 @@ Organization and Website Schema Markup
           "sku": "{{ variant.sku }}",
           "mpn": "{{ variant.barcode }}",
           "availability" : "https://schema.org/{%- if variant.available -%}InStock{%- else -%}OutOfStock{%- endif -%}",
+          "validFrom": {{ product.published_at | default: product.created_at | date: "%Y-%m-%d" | json }},
           "priceValidUntil": {{ "today" | date: '%s' | plus: 2592000 | date: "%Y-%m-%d" | json }},
         {%- if variant.barcode.size == 12 -%}
           "gtin12": "{{ variant.barcode }}"
@@ -388,6 +389,30 @@ Organization and Website Schema Markup
 {%- assign ba_shipping_url = booster_config.custom_shipping_policy_url -%}
 {%- if ba_shipping_url == blank -%}
   {%- assign ba_shipping_url = shop.policies.shipping_policy.url -%}
+{%- endif -%}
+{%- if ba_refund_url == blank -%}
+          ,"hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": ["CA", "US"],
+            "returnPolicyCountry": "CA",
+            "merchantReturnLink": "{{ shop.secure_url }}/pages/refund-and-return-policy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnFees": "https://schema.org/FreeReturn",
+            "refundType": "https://schema.org/FullRefund"
+          }
+{%- endif -%}
+{%- if ba_shipping_url == blank -%}
+{%- assign ba_ship_countries = "CA,US" | split: "," -%}
+          ,"shippingDetails": [
+            {%- for ba_ship_country in ba_ship_countries -%}
+            {
+              "@type": "OfferShippingDetails",
+              "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "{{ shop.currency }}" },
+              "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "{{ ba_ship_country }}" }
+            }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ]
 {%- endif -%}
 {%- if ba_refund_url != blank -%}
           ,"hasMerchantReturnPolicy": {
@@ -737,11 +762,16 @@ Organization and Website Schema Markup
 {%- endif -%}
 
 {%- if product.metafields.spr.reviews and product.metafields.spr.reviews contains "AggregateRating" -%}
+{%- comment -%} Only print a rating when a review app really has reviews: a 0/0 rating is a Review snippet error in Search Console. {%- endcomment -%}
+{%- assign ba_spr_count = product.metafields.spr.reviews | split: '"reviewCount": "' | last | split: '"' | first | plus: 0 -%}
+{%- assign ba_spr_rating = product.metafields.spr.reviews | split: '"ratingValue": "' | last | split: '"' | first | plus: 0 -%}
+{%- if product.metafields.spr.reviews and ba_spr_count > 0 and ba_spr_rating >= 1 and ba_spr_rating <= 5 -%}
 ,"aggregateRating": {
 "@type": "AggregateRating",
-"reviewCount": {{ product.metafields.spr.reviews | split: '"reviewCount": "' | last | split: '"' |first | plus: 0 }},
-"ratingValue": {{ product.metafields.spr.reviews | split: '"ratingValue": "' | last | split: '"' |first | plus: 0 }}
+"reviewCount": {{ ba_spr_count }},
+"ratingValue": {{ ba_spr_rating }}
 }
+{%- endif -%}
 {%- endif -%}
 
 {%- endif -%}
