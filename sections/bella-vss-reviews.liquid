@@ -1,0 +1,97 @@
+{%- liquid
+  assign reviews = section.blocks | where: 'type', 'review'
+  assign press = section.blocks | where: 'type', 'press'
+-%}
+<section class="vss vss-reviews vss-sec" id="{{ section.settings.anchor | default: 'reviews' | handle }}">
+  <div class="vss-wrap">
+    <div class="vss-reviews__grid">
+      <div class="vss-reviews__side">
+        <p class="vss-kicker">{% if section.settings.number != blank %}<i>{{ section.settings.number }}</i>{% endif %}<span class="vss-kicker__rule"></span>{{ section.settings.eyebrow }}</p>
+        <div class="vss-score">
+          <span class="vss-score__n" aria-hidden="true">{{ section.settings.rating }}</span>
+          <div class="vss-score__meta">
+            <span class="vss-stars vss-stars--lg" aria-hidden="true">{%- for i in (1..5) -%}<svg viewBox="0 0 12 12"><path d="M6 .6l1.7 3.5 3.8.5-2.8 2.7.7 3.8L6 9.3 2.6 11.1l.7-3.8L.5 4.6l3.8-.5z"/></svg>{%- endfor -%}</span>
+            <h2 class="vss-score__label">{{ section.settings.heading }}</h2>
+          </div>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="vss-reviews__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+      <div class="vss-reviews__list">
+        {%- for block in reviews -%}
+          <blockquote class="vss-quote" {{ block.shopify_attributes }}>
+            <p>&ldquo;{{ block.settings.quote }}&rdquo;</p>
+            <footer>
+              <cite>{{ block.settings.name }}</cite>
+              {%- if block.settings.role != blank -%}<span>{{ block.settings.role }}</span>{%- endif -%}
+              {%- if block.settings.source != blank -%}
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}" target="_blank" rel="noopener">{{ block.settings.source }}</a>
+                {%- else -%}
+                  <span>{{ block.settings.source }}</span>
+                {%- endif -%}
+              {%- endif -%}
+            </footer>
+          </blockquote>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if press.size > 0 -%}
+      <div class="vss-press">
+        <span class="vss-press__label">{{ section.settings.press_label }}</span>
+        <ul class="vss-press__list">
+          {%- for block in press -%}
+            <li {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" target="_blank" rel="noopener" title="{{ block.settings.title | escape }}">{{ block.settings.outlet }}</a>
+              {%- else -%}
+                <span>{{ block.settings.outlet }}</span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VSS · Reviews",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "reviews" },
+    { "type": "text", "id": "number", "label": "Section number", "default": "05" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "text", "id": "rating", "label": "Rating", "default": "4.9" },
+    { "type": "text", "id": "heading", "label": "Heading (after the rating)", "default": "Rated 4.9 on Google" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "press_label", "label": "Press label", "default": "In the press" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "info": "Real client words only." },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "role", "label": "Role / location" },
+        { "type": "text", "id": "source", "label": "Source (optional)", "info": "e.g. Google review" },
+        { "type": "url", "id": "link", "label": "Source link (optional)" }
+      ]
+    },
+    {
+      "type": "press",
+      "name": "Press outlet",
+      "settings": [
+        { "type": "text", "id": "outlet", "label": "Outlet" },
+        { "type": "text", "id": "title", "label": "Headline (tooltip)" },
+        { "type": "url", "id": "link", "label": "Article link" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "VSS · Reviews" }]
+}
+{% endschema %}

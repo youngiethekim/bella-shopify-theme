@@ -1,0 +1,175 @@
+{%- liquid
+  capture usd_raw
+    render 'bella-vss-price', currency: 'USD'
+  endcapture
+  capture cad_raw
+    render 'bella-vss-price', currency: 'CAD'
+  endcapture
+  assign usd = usd_raw | strip | plus: 0
+  assign cad = cad_raw | strip | plus: 0
+
+  assign code = cart.currency.iso_code
+  assign base = all_products['virtual-staging'].price_min
+  if base == blank or base == 0
+    assign base = usd
+    assign code = 'USD'
+  endif
+  assign symbol = cart.currency.symbol | default: '$'
+
+  assign tier_defs = section.settings.tiers | split: ','
+  assign qty = section.settings.start_qty | default: 8
+
+  comment
+    The tier the starting quantity falls in, so the calculator is right
+    before (and without) JavaScript.
+  endcomment
+  assign on_pct = 0
+  for def in tier_defs
+    assign parts = def | strip | split: ':'
+    assign t_min = parts[0] | plus: 0
+    if qty >= t_min
+      assign on_pct = parts[1] | plus: 0
+      assign on_min = t_min
+    endif
+  endfor
+  assign on_keep = 100 | minus: on_pct
+  assign on_each = base | times: on_keep | divided_by: 100.0 | round
+  assign on_total = on_each | times: qty
+  assign on_full = base | times: qty
+  assign on_save = on_full | minus: on_total
+-%}
+<section class="vss vss-pricing vss-sec" id="{{ section.settings.anchor | default: 'pricing' | handle }}">
+  <div class="vss-wrap vss-pricing__grid">
+    <div class="vss-pricing__intro">
+      <p class="vss-kicker">{% if section.settings.number != blank %}<i>{{ section.settings.number }}</i>{% endif %}<span class="vss-kicker__rule"></span>{{ section.settings.eyebrow }}</p>
+      <h2 class="vss-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="vss-pricing__text">{% render 'bella-vss-copy', text: section.settings.text %}</div>
+      {%- endif -%}
+      {%- if section.settings.points != blank -%}
+        <ul class="vss-ticks">
+          {%- assign points = section.settings.points | newline_to_br | split: '<br />' -%}
+          {%- for point in points -%}
+            {%- assign pt = point | strip -%}
+            {%- if pt != blank -%}<li>{% render 'bella-vss-copy', text: pt %}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="vss-calc" data-vss-calc data-base="{{ base }}" data-code="{{ code }}" data-symbol="{{ symbol | escape }}" data-qty="{{ qty }}">
+      <div class="vss-calc__top">
+        <label class="vss-calc__label" for="VssQty-{{ section.id }}">{{ section.settings.calc_label }}</label>
+        <div class="vss-calc__stepper">
+          <button class="vss-calc__btn" type="button" data-vss-step="-1" aria-label="One photo fewer">
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12"/></svg>
+          </button>
+          <output class="vss-calc__n" data-vss-n for="VssQty-{{ section.id }}">{{ qty }}</output>
+          <button class="vss-calc__btn" type="button" data-vss-step="1" aria-label="One more photo">
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7 1v12"/></svg>
+          </button>
+        </div>
+        <div class="vss-calc__slide">
+          <input class="vss-calc__range" id="VssQty-{{ section.id }}" type="range" min="1" max="30" step="1" value="{{ qty }}" data-vss-range style="--fill:{{ qty | minus: 1 | times: 100 | divided_by: 29.0 }}%">
+          <div class="vss-calc__ticks" aria-hidden="true"><span>1</span><span>10</span><span>20</span><span>30</span></div>
+        </div>
+      </div>
+
+      <dl class="vss-calc__out" aria-live="polite">
+        <div>
+          <dt>Per photo</dt>
+          <dd><b data-vss-each>{{ on_each | money | strip_html }}</b> <small>{{ code }}</small></dd>
+        </div>
+        <div>
+          <dt>Volume discount</dt>
+          <dd><b data-vss-pct>{% if on_pct > 0 %}{{ on_pct }}% off{% else %}None yet{% endif %}</b></dd>
+        </div>
+        <div>
+          <dt>Order total</dt>
+          <dd><b data-vss-total>{{ on_total | money | strip_html }}</b> <small>{{ code }}</small></dd>
+        </div>
+      </dl>
+      <p class="vss-calc__note" data-vss-note>{% if on_save > 0 %}You save {{ on_save | money | strip_html }} {{ code }} on this order. {% endif %}{{ section.settings.calc_note }}</p>
+
+      <div class="vss-calc__foot">
+        <a class="vss-btn" href="{{ section.settings.cta_link | default: '/products/virtual-staging' }}">
+          <span>{% render 'bella-vss-copy', text: section.settings.cta_label %}</span>
+          <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg>
+        </a>
+        {%- if section.settings.voucher_label != blank -%}
+          <a class="vss-link" href="{{ section.settings.voucher_link | default: '/pages/sign-up' }}">{{ section.settings.voucher_label }}</a>
+        {%- endif -%}
+      </div>
+
+      <div class="vss-tiers__wrap">
+        <table class="vss-tiers">
+          <caption>{{ section.settings.table_caption }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Photos<span> in one order</span></th>
+              <th scope="col">Discount</th>
+              <th scope="col"{% if code == 'CAD' %} class="is-mine"{% endif %}><span>Per photo </span>CAD</th>
+              <th scope="col"{% if code == 'USD' %} class="is-mine"{% endif %}><span>Per photo </span>USD</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for def in tier_defs -%}
+              {%- liquid
+                assign parts = def | strip | split: ':'
+                assign t_min = parts[0] | plus: 0
+                assign t_pct = parts[1] | plus: 0
+                assign next_def = tier_defs[forloop.index]
+                if next_def
+                  assign next_min = next_def | strip | split: ':' | first | plus: 0
+                  assign t_max = next_min | minus: 1
+                  assign t_label = t_min | append: '–' | append: t_max
+                else
+                  assign t_label = t_min | append: '+'
+                endif
+                assign keep = 100 | minus: t_pct
+                assign t_usd = usd | times: keep | divided_by: 100.0 | round
+                assign t_cad = cad | times: keep | divided_by: 100.0 | round
+              -%}
+              <tr data-vss-tier data-min="{{ t_min }}" data-pct="{{ t_pct }}" data-label="{{ t_label }}"{% if t_min == on_min %} class="is-on"{% endif %}>
+                <th scope="row">{{ t_label }}<span> photos</span></th>
+                <td>{% if t_pct > 0 %}{{ t_pct }}% off{% else %}—{% endif %}</td>
+                <td{% if code == 'CAD' %} class="is-mine"{% endif %}>C${{ t_cad | money_without_currency | strip_html }}</td>
+                <td{% if code == 'USD' %} class="is-mine"{% endif %}>US${{ t_usd | money_without_currency | strip_html }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+        {%- if section.settings.table_note != blank -%}
+          <p class="vss-tiers__note">{{ section.settings.table_note }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VSS · Pricing",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "pricing" },
+    { "type": "text", "id": "number", "label": "Section number", "default": "02" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Pricing" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Virtual staging pricing" },
+    { "type": "richtext", "id": "text", "label": "Intro", "info": "Tokens: {vs-usd}, {vs-cad}, {price:virtual-staging}." },
+    { "type": "textarea", "id": "points", "label": "Short points (one per line)" },
+    { "type": "header", "content": "Calculator" },
+    { "type": "text", "id": "calc_label", "label": "Label", "default": "Photos in your order" },
+    { "type": "number", "id": "start_qty", "label": "Starting number of photos", "default": 8 },
+    { "type": "text", "id": "calc_note", "label": "Note under the totals", "default": "Prices before tax. Discounts apply automatically at checkout." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Order virtual staging" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "text", "id": "voucher_label", "label": "Voucher link label" },
+    { "type": "url", "id": "voucher_link", "label": "Voucher link" },
+    { "type": "header", "content": "Volume tiers", "info": "The per-photo prices come from the virtual staging product (visitor's currency) and snippets/bella-vss-price.liquid (the other currency)." },
+    { "type": "text", "id": "tiers", "label": "Tiers", "default": "1:0, 3:5, 6:10, 11:15, 21:20", "info": "first photo count : percent off, separated by commas. Must match the automatic discounts set in the Shopify admin." },
+    { "type": "text", "id": "table_caption", "label": "Table caption", "default": "Virtual staging price per photo by order size" },
+    { "type": "text", "id": "table_note", "label": "Table footnote" }
+  ],
+  "presets": [{ "name": "VSS · Pricing" }]
+}
+{% endschema %}

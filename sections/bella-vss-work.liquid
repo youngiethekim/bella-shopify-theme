@@ -1,0 +1,90 @@
+<section class="vss vss-work vss-sec" id="{{ section.settings.anchor | default: 'work' | handle }}">
+  <div class="vss-wrap">
+    <header class="vss-head">
+      <div class="vss-head__main">
+        <p class="vss-kicker">{% if section.settings.number != blank %}<i>{{ section.settings.number }}</i>{% endif %}<span class="vss-kicker__rule"></span>{{ section.settings.eyebrow }}</p>
+        <h2 class="vss-h2">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.text != blank -%}
+        <p class="vss-head__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="vss-work__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign feature = false
+          if forloop.first and section.settings.feature_first
+            assign feature = true
+          endif
+          assign alt = block.settings.alt
+          if alt == blank
+            assign alt = block.settings.name | append: ', ' | append: block.settings.place
+          endif
+          assign slot = '(min-width: 1001px) 33vw, (min-width: 641px) 50vw, 100vw'
+          if feature
+            assign slot = '(min-width: 1001px) 64vw, 100vw'
+          endif
+        -%}
+        <figure class="vss-work__item{% if feature %} vss-work__item--feature{% endif %}" {{ block.shopify_attributes }}>
+          {%- render 'bella-vss-ba', before: block.settings.before, after: block.settings.after, alt: alt, sizes: slot -%}
+          <figcaption class="vss-work__cap">
+            <span class="vss-work__place">{{ block.settings.place }}</span>
+            <span class="vss-work__name">{{ block.settings.name }}</span>
+            {%- if block.settings.outcome != blank -%}
+              <span class="vss-work__out">{{ block.settings.outcome }}</span>
+            {%- endif -%}
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.cta_label != blank or section.settings.look_label != blank -%}
+      <div class="vss-work__foot">
+        {%- if section.settings.cta_label != blank -%}
+          <a class="vss-btn" href="{{ section.settings.cta_link | default: '/products/virtual-staging' }}">
+            <span>{% render 'bella-vss-copy', text: section.settings.cta_label %}</span>
+            <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.look_label != blank -%}
+          <a class="vss-link" href="{{ section.settings.look_link | default: '/pages/lookbook' }}">{{ section.settings.look_label }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VSS · Before and after",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "work" },
+    { "type": "text", "id": "number", "label": "Section number", "default": "01" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The work" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Virtual staging before and after" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "checkbox", "id": "feature_first", "label": "Show the first project large", "default": true },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "text", "id": "look_label", "label": "Lookbook link label" },
+    { "type": "url", "id": "look_link", "label": "Lookbook link" }
+  ],
+  "blocks": [
+    {
+      "type": "project",
+      "name": "Project",
+      "settings": [
+        { "type": "text", "id": "place", "label": "Place", "default": "Vancouver, BC" },
+        { "type": "text", "id": "name", "label": "Room", "default": "Living room" },
+        { "type": "text", "id": "outcome", "label": "Outcome (optional)" },
+        { "type": "text", "id": "before", "label": "Before image", "info": "A theme asset filename or a Shopify Files URL." },
+        { "type": "text", "id": "after", "label": "After image" },
+        { "type": "text", "id": "alt", "label": "Alt text (optional)", "info": "\"before/after virtual staging\" is added." }
+      ]
+    }
+  ],
+  "max_blocks": 18,
+  "presets": [{ "name": "VSS · Before and after" }]
+}
+{% endschema %}

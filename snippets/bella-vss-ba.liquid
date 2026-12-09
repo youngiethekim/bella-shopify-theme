@@ -1,0 +1,54 @@
+{%- comment -%}
+  A draggable before / after photo.
+
+  The whole photo is the drag surface (pointer events in bella-vss.js); the
+  hidden range input keeps it usable from the keyboard. Without JavaScript the
+  photo simply shows half of each.
+
+  Accepts:
+    before, after - a theme asset filename, or a full Shopify Files URL
+    alt           - what the photo shows, without "before" / "after"
+    sizes         - the sizes attribute for the layout slot
+    eager         - true for a photo above the fold
+    intro         - true to play the one-off reveal that hints at the drag
+
+  {% render 'bella-vss-ba', before: b, after: a, alt: 'Living room in Yaletown, Vancouver', sizes: '50vw' %}
+{%- endcomment -%}
+{%- liquid
+  assign ba_widths = '480,800,1200,1600,2000' | split: ','
+  assign ba_sizes = sizes | default: '100vw'
+  assign ba_before_base = before | split: '?' | first
+  assign ba_after_base = after | split: '?' | first
+-%}
+{%- capture ba_before_set -%}
+  {%- for w in ba_widths -%}
+    {%- if before contains '//' -%}{{ ba_before_base }}?width={{ w }}{%- else -%}{%- assign wx = w | append: 'x' -%}{{ before | asset_img_url: wx }}{%- endif %} {{ w }}w{% unless forloop.last %}, {% endunless %}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture ba_after_set -%}
+  {%- for w in ba_widths -%}
+    {%- if after contains '//' -%}{{ ba_after_base }}?width={{ w }}{%- else -%}{%- assign wx = w | append: 'x' -%}{{ after | asset_img_url: wx }}{%- endif %} {{ w }}w{% unless forloop.last %}, {% endunless %}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  if before contains '//'
+    assign ba_before_src = ba_before_base | append: '?width=1200'
+  else
+    assign ba_before_src = before | asset_img_url: '1200x'
+  endif
+  if after contains '//'
+    assign ba_after_src = ba_after_base | append: '?width=1200'
+  else
+    assign ba_after_src = after | asset_img_url: '1200x'
+  endif
+-%}
+<div class="vss-ba" data-vss-ba{% if intro %} data-intro{% endif %}>
+  <img class="vss-ba__after" src="{{ ba_after_src }}" srcset="{{ ba_after_set | strip }}" sizes="{{ ba_sizes }}" alt="{{ alt | escape }}, after virtual staging" width="1600" height="1200"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" draggable="false">
+  <div class="vss-ba__before">
+    <img src="{{ ba_before_src }}" srcset="{{ ba_before_set | strip }}" sizes="{{ ba_sizes }}" alt="{{ alt | escape }}, before virtual staging" width="1600" height="1200"{% unless eager %} loading="lazy"{% endunless %} decoding="async" draggable="false">
+  </div>
+  <input class="vss-ba__range" type="range" min="0" max="100" value="50" aria-label="{{ alt | escape }}: slide to compare before and after">
+  <span class="vss-ba__line" aria-hidden="true"><span class="vss-ba__knob"><svg viewBox="0 0 22 10" width="22" height="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 1 1 5l4 4M17 1l4 4-4 4"/></svg></span></span>
+  <span class="vss-ba__tag vss-ba__tag--l" aria-hidden="true">Before</span>
+  <span class="vss-ba__tag vss-ba__tag--r" aria-hidden="true">After</span>
+</div>

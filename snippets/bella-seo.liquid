@@ -71,7 +71,7 @@
   if pg_suffix contains 'loc-'
     assign pg_service = true
     assign pg_area = page.title | remove: 'Virtual Home Staging in ' | remove: 'Virtual Staging in ' | strip
-  elsif pg_suffix contains 'arch-' or pg_suffix == 'pricing'
+  elsif pg_suffix contains 'arch-' or pg_suffix == 'pricing' or pg_suffix == 'virtual-staging-services'
     assign pg_service = true
   elsif page.handle contains 'rendering-services' or page.handle contains '3d-rendering-' or page.handle == '3d-floor-plans' or page.handle == '2d-floor-plans' or page.handle == 'real-estate-photo-editing'
     assign pg_service = true
@@ -85,7 +85,7 @@
   endcomment
   assign pg_offer_product = nil
   assign pg_offer_filter = ''
-  if pg_suffix contains 'loc-'
+  if pg_suffix contains 'loc-' or pg_suffix == 'virtual-staging-services'
     assign pg_offer_product = all_products['virtual-staging']
   elsif page.handle == '3d-floor-plans'
     assign pg_offer_product = all_products['2d-3d-floor-plan-service']
@@ -142,11 +142,13 @@
   "description": {{ page_description | json }},
   {%- endif %}
   "provider": { "@id": {{ shop.secure_url | append: '/#organization' | json }} },
-  {%- if pg_suffix contains 'loc-' %}
+  {%- if pg_suffix contains 'loc-' or pg_suffix == 'virtual-staging-services' %}
   "serviceType": "Virtual staging",
   {%- endif %}
   {%- if pg_suffix == 'loc-vancouver' %}
   "areaServed": { "@type": "City", "name": "Vancouver", "containedInPlace": { "@type": "AdministrativeArea", "name": "British Columbia, Canada" } }
+  {%- elsif pg_suffix == 'virtual-staging-services' %}
+  "areaServed": [{ "@type": "Country", "name": "Canada" }, { "@type": "Country", "name": "United States" }]
   {%- elsif pg_area != blank and pg_area != page.title %}
   "areaServed": {{ pg_area | json }}
   {%- else %}
@@ -165,7 +167,7 @@
 </script>
 {%- endif %}
 {%- comment -%} Templated pages (loc-, arch-, res-) render bella-faq, which outputs its own FAQPage. {%- endcomment -%}
-{%- unless pg_suffix contains 'loc-' or pg_suffix contains 'arch-' or pg_suffix contains 'res-' or page.metafields.custom.faqs.value != blank %}
+{%- unless pg_suffix contains 'loc-' or pg_suffix contains 'arch-' or pg_suffix contains 'res-' or pg_suffix == 'virtual-staging-services' or page.metafields.custom.faqs.value != blank %}
 {%- render 'bella-faq-schema', content: page.content %}
 {%- endunless %}
 {%- endif %}

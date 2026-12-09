@@ -1,0 +1,704 @@
+{
+  "sections": {
+    "hero": {
+      "type": "bella-vss-hero",
+      "blocks": {
+        "p1": {
+          "type": "proof",
+          "settings": {
+            "text": "Rated 4.9 on Google",
+            "stars": true
+          }
+        },
+        "p2": {
+          "type": "proof",
+          "settings": {
+            "text": "Award-winning studio",
+            "stars": false
+          }
+        },
+        "p3": {
+          "type": "proof",
+          "settings": {
+            "text": "Vancouver-based",
+            "stars": false
+          }
+        },
+        "p4": {
+          "type": "proof",
+          "settings": {
+            "text": "Trusted by thousands of realtors",
+            "stars": false
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "eyebrow": "A virtual staging company · Canada & United States",
+        "heading": "Virtual staging services",
+        "lede": "Virtual staging is the digital furnishing of listing photos, so buyers can see how an empty home lives. Bella Virtual is a Vancouver-based virtual staging company: an interior designer stages each photo by hand for <strong>{vs-usd} per photo ({vs-cad} in Canada)</strong>, MLS-ready in <strong>24 to 48 hours</strong>, with unlimited revisions for two weeks.",
+        "cta_label": "Order virtual staging",
+        "cta_link": "/products/virtual-staging",
+        "alt_label": "See before and afters",
+        "alt_link": "#work",
+        "before": "bella-tribeca-open-plan-living-dining-before.jpg",
+        "after": "bella-tribeca-open-plan-living-dining-after.jpg",
+        "alt": "Open-plan living and dining room in Tribeca, New York",
+        "caption": "Tribeca, New York · Open-plan living and dining",
+        "f1_label": "Price",
+        "f1_note": "per photo, paid once",
+        "f2_label": "Turnaround",
+        "f2_value": "24–48 hours",
+        "f2_note": "from upload to MLS-ready photos",
+        "f3_label": "Revisions",
+        "f3_value": "Unlimited",
+        "f3_note": "for two weeks after delivery",
+        "f4_label": "Guarantee",
+        "f4_value": "Rework or refund",
+        "f4_note": "if it isn't right, we rework it or refund it"
+      }
+    },
+    "work": {
+      "type": "bella-vss-work",
+      "blocks": {
+        "w1": {
+          "type": "project",
+          "settings": {
+            "place": "Yaletown, Vancouver, BC",
+            "name": "Condo living and dining room",
+            "outcome": "Sold · 30 days on market",
+            "before": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-living-dining-room-before.jpg",
+            "after": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-living-dining-room-after.jpg",
+            "alt": "Condo living and dining room in Yaletown, Vancouver"
+          }
+        },
+        "w2": {
+          "type": "project",
+          "settings": {
+            "place": "Beverly Hills, California",
+            "name": "Living room",
+            "outcome": "",
+            "before": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/luxury-virtual-staging-beverly-hills-living-before.jpg",
+            "after": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/luxury-virtual-staging-beverly-hills-living-after.jpg",
+            "alt": "Living room with exposed beams in Beverly Hills, California"
+          }
+        },
+        "w3": {
+          "type": "project",
+          "settings": {
+            "place": "Toronto, Ontario",
+            "name": "120 Bayview Ave · living and dining",
+            "outcome": "Sold · 21 days",
+            "before": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/Gareth_Roberts_-_Living_room_to_Dinning_Room_S210-120_Bayview_Ave-13.jpg",
+            "after": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/Gareth_Roberts_-_Living_room_to_Dinning_Room_S210-120_Bayview_Ave-13_Tung_NAM.jpg",
+            "alt": "Condo living and dining room at 120 Bayview Ave, Toronto"
+          }
+        },
+        "w4": {
+          "type": "project",
+          "settings": {
+            "place": "Murray Hill, New York",
+            "name": "River-view living room",
+            "outcome": "",
+            "before": "bella-murray-hill-river-view-living-room-before.jpg",
+            "after": "bella-murray-hill-river-view-living-room-after.jpg",
+            "alt": "Living room with an East River view in Murray Hill, New York"
+          }
+        },
+        "w5": {
+          "type": "project",
+          "settings": {
+            "place": "East Vancouver, BC",
+            "name": "Condo living and dining room",
+            "outcome": "Sold · 21 days on market",
+            "before": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-east-vancouver-living-dining-room-before.jpg",
+            "after": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-east-vancouver-living-dining-room-after.jpg",
+            "alt": "Condo living and dining room in East Vancouver"
+          }
+        },
+        "w6": {
+          "type": "project",
+          "settings": {
+            "place": "San Antonio, Texas",
+            "name": "Open kitchen and living room",
+            "outcome": "New construction",
+            "before": "bella-san-antonio-new-construction-open-kitchen-living-before.jpg",
+            "after": "bella-san-antonio-new-construction-open-kitchen-living-after.jpg",
+            "alt": "Open kitchen and living room in a new-construction home in San Antonio, Texas"
+          }
+        },
+        "w7": {
+          "type": "project",
+          "settings": {
+            "place": "Yaletown, Vancouver, BC",
+            "name": "Condo bedroom",
+            "outcome": "Sold · 30 days on market",
+            "before": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-bedroom-before.jpg",
+            "after": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/vs-vancouver-yaletown-bedroom-after.jpg",
+            "alt": "Condo bedroom in Yaletown, Vancouver"
+          }
+        },
+        "w8": {
+          "type": "project",
+          "settings": {
+            "place": "Upper East Side, New York",
+            "name": "Prewar dining room",
+            "outcome": "",
+            "before": "bella-upper-east-side-prewar-dining-room-before.jpg",
+            "after": "bella-upper-east-side-prewar-dining-room-after.jpg",
+            "alt": "Prewar formal dining room on the Upper East Side, New York"
+          }
+        },
+        "w9": {
+          "type": "project",
+          "settings": {
+            "place": "Montreal, Quebec",
+            "name": "Living room",
+            "outcome": "",
+            "before": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/Montreal_-_Before.jpg",
+            "after": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/Montreal_-_After.jpg",
+            "alt": "Living room in Montreal, Quebec"
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6",
+        "w7",
+        "w8",
+        "w9"
+      ],
+      "settings": {
+        "anchor": "work",
+        "number": "01",
+        "eyebrow": "The work",
+        "heading": "Virtual staging before and after",
+        "text": "Real listings staged by Bella designers in Canada and the United States, including condos that have since sold. Drag across any photo to see the empty room we started with.",
+        "feature_first": true,
+        "cta_label": "Order virtual staging",
+        "cta_link": "/products/virtual-staging",
+        "look_label": "Browse 300+ furnished looks in the lookbook",
+        "look_link": "/pages/lookbook"
+      }
+    },
+    "pricing": {
+      "type": "bella-vss-pricing",
+      "settings": {
+        "anchor": "pricing",
+        "number": "02",
+        "eyebrow": "Pricing",
+        "heading": "Virtual staging pricing",
+        "text": "<p>Virtual staging costs {vs-usd} per photo in the United States and {vs-cad} per photo in Canada, paid once. Order more photos and the price per photo drops automatically, by up to 20%.</p>",
+        "points": "No subscription, no minimum, no furniture rental\nFree furniture removal for occupied or cluttered rooms\nUnlimited revisions for two weeks after delivery\nMLS-ready files with full usage rights",
+        "calc_label": "Photos in your order",
+        "start_qty": 8,
+        "calc_note": "Prices before tax. Discounts apply automatically at checkout.",
+        "cta_label": "Order virtual staging",
+        "cta_link": "/products/virtual-staging",
+        "voucher_label": "New client? Claim a US$40 voucher",
+        "voucher_link": "/pages/sign-up",
+        "tiers": "1:0, 3:5, 6:10, 11:15, 21:20",
+        "table_caption": "Virtual staging price per photo by order size",
+        "table_note": "New clients can claim a US$40 voucher on the sign-up page, subject to Bella's approval."
+      }
+    },
+    "process": {
+      "type": "bella-vss-process",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "when": "Step 1 · Any time",
+            "title": "Order and upload",
+            "text": "Order online, then upload photos of the empty rooms, right after checkout or whenever you're ready.",
+            "highlight": false
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "when": "Step 2 · At upload",
+            "title": "Choose a look",
+            "text": "Pick a style from the lookbook (Contemporary, Scandinavian, Coastal, Mid-Century Modern and more) or let your designer match it to the home and its buyers.",
+            "highlight": false
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "when": "Step 3 · Within 24–48 hours",
+            "title": "A designer stages every room",
+            "text": "An interior designer furnishes each photo by hand, to the room's scale, perspective and light. The whole set is delivered together, MLS-ready.",
+            "highlight": true
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "when": "Step 4 · For two weeks",
+            "title": "Revisions, free",
+            "text": "Ask for as many changes as you need for two weeks after delivery. If it still isn't right, we rework it or refund it.",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "anchor": "turnaround",
+        "number": "03",
+        "eyebrow": "Turnaround",
+        "heading": "Staged photos back in 24 to 48 hours",
+        "text": "Fast enough to stage a listing the week it goes live. Order online, upload your photos, and the whole set comes back together, ready for the MLS."
+      }
+    },
+    "studio": {
+      "type": "bella-vss-studio",
+      "blocks": {
+        "i1": {
+          "type": "item",
+          "settings": {
+            "title": "A designer on every photo",
+            "text": "Every room is composed by hand by a professional interior designer, who places realistic 3D furniture to the room's scale, perspective and light."
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "title": "The room stays true",
+            "text": "We add furniture and decor only. Walls, windows, floors and views stay exactly as photographed."
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "title": "Free furniture removal",
+            "text": "Occupied or cluttered rooms are fine. We digitally clear the existing furniture first, then stage the empty room."
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "title": "Revisions, then rework or refund",
+            "text": "Unlimited revisions for two weeks after delivery. If it still isn't right, we rework it or refund it."
+          }
+        },
+        "i5": {
+          "type": "item",
+          "settings": {
+            "title": "MLS-ready, with disclosure guidance",
+            "text": "Files come back ready for the MLS with disclosure guidance, plus full usage rights for print, web and social."
+          }
+        },
+        "i6": {
+          "type": "item",
+          "settings": {
+            "title": "A style for every buyer",
+            "text": "Choose from 300+ furnished looks in the lookbook, or let your designer match the style to the home and neighbourhood."
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6"
+      ],
+      "settings": {
+        "anchor": "studio",
+        "number": "04",
+        "eyebrow": "The studio",
+        "heading": "Staged by interior designers, not generated",
+        "text": "Bella isn't a software company. We're a virtual staging company run by interior designers and real estate professionals who have helped market and sell thousands of residential and commercial properties.",
+        "image": "https://cdn.shopify.com/s/files/1/0052/2085/9992/files/virtual-staging-murray-hill-terrace-after.jpg",
+        "image_alt": "Private terrace in Murray Hill, New York, virtually staged with outdoor seating",
+        "image_caption": "Murray Hill, New York · Private terrace, staged"
+      }
+    },
+    "reviews": {
+      "type": "bella-vss-reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "quote": "My favorite virtual stagers. Bella did a fabulous job. We got an offer in 4 days and closed in 2 weeks. My seller is super happy and so am I.",
+            "name": "Beverly Bahm",
+            "role": "Agent · Chicago, IL",
+            "source": "",
+            "link": ""
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "quote": "I am so pleased with your services. The virtual staging was awesome. We sold my listing in 8 days with multiple offers.",
+            "name": "Joe Benvenuto",
+            "role": "Agent · San Francisco, CA",
+            "source": "",
+            "link": ""
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "quote": "The quality is impeccable. Their furniture is so realistic it does the trick every single time. We highly recommend Bella and will keep using them.",
+            "name": "Natasha Reneau Jones",
+            "role": "Agent · Long Beach, CA",
+            "source": "",
+            "link": ""
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "quote": "Bella is as good as I've seen.",
+            "name": "Craig C. Rowe",
+            "role": "Inman",
+            "source": "Read the tech review",
+            "link": "https://www.inman.com/2024/02/09/is-it-real-or-is-it-bella-staging-tech-review/"
+          }
+        },
+        "p1": {
+          "type": "press",
+          "settings": {
+            "outlet": "Fortune",
+            "title": "Coronavirus has shut down open houses, but virtual staging and 3D walkthroughs are saving the day",
+            "link": "https://fortune.com/2020/07/05/virtual-home-staging-coronavirus-real-estate-house-hunting-apartments/"
+          }
+        },
+        "p2": {
+          "type": "press",
+          "settings": {
+            "outlet": "The Globe and Mail",
+            "title": "In some real estate listings, it's hard to see what's real",
+            "link": "https://www.theglobeandmail.com/real-estate/article-in-some-real-estate-listings-its-hard-to-see-whats-real/"
+          }
+        },
+        "p3": {
+          "type": "press",
+          "settings": {
+            "outlet": "Inman",
+            "title": "Is it Real or BellaStaging? Inman.com Tech Review",
+            "link": "https://www.inman.com/2024/02/09/is-it-real-or-is-it-bella-staging-tech-review/"
+          }
+        },
+        "p4": {
+          "type": "press",
+          "settings": {
+            "outlet": "Miami Herald",
+            "title": "Miami Digital Staging to Sell",
+            "link": "https://www.miamiherald.com/news/business/real-estate-news/article277824868.html"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "anchor": "reviews",
+        "number": "05",
+        "eyebrow": "Reviews",
+        "rating": "4.9",
+        "heading": "Rated 4.9 on Google",
+        "text": "In the words of the agents who list with us.",
+        "press_label": "In the press"
+      }
+    },
+    "coverage": {
+      "type": "bella-vss-coverage",
+      "blocks": {
+        "c1": {
+          "type": "canada",
+          "settings": {
+            "label": "Vancouver",
+            "link": "/pages/virtual-staging-vancouver"
+          }
+        },
+        "c2": {
+          "type": "canada",
+          "settings": {
+            "label": "Toronto",
+            "link": "/pages/virtual-staging-in-toronto"
+          }
+        },
+        "c3": {
+          "type": "canada",
+          "settings": {
+            "label": "Montreal",
+            "link": "/pages/virtual-staging-in-montreal"
+          }
+        },
+        "u1": {
+          "type": "usa",
+          "settings": {
+            "label": "New York City",
+            "link": "/pages/virtual-staging-new-york"
+          }
+        },
+        "u2": {
+          "type": "usa",
+          "settings": {
+            "label": "Los Angeles",
+            "link": "/pages/virtual-staging-los-angeles"
+          }
+        },
+        "u3": {
+          "type": "usa",
+          "settings": {
+            "label": "San Diego",
+            "link": "/pages/virtual-home-staging-san-diego"
+          }
+        },
+        "u4": {
+          "type": "usa",
+          "settings": {
+            "label": "California",
+            "link": "/pages/virtual-staging-california"
+          }
+        },
+        "u5": {
+          "type": "usa",
+          "settings": {
+            "label": "Las Vegas",
+            "link": "/pages/virtual-staging-las-vegas-nv"
+          }
+        },
+        "u6": {
+          "type": "usa",
+          "settings": {
+            "label": "Seattle",
+            "link": "/pages/virtual-staging-seattle"
+          }
+        },
+        "u7": {
+          "type": "usa",
+          "settings": {
+            "label": "Chicago",
+            "link": "/pages/virtual-staging-chicago"
+          }
+        },
+        "u8": {
+          "type": "usa",
+          "settings": {
+            "label": "Dallas",
+            "link": "/pages/virtual-staging-dallas"
+          }
+        },
+        "u9": {
+          "type": "usa",
+          "settings": {
+            "label": "Texas",
+            "link": "/pages/virtual-staging-texas"
+          }
+        },
+        "u10": {
+          "type": "usa",
+          "settings": {
+            "label": "Atlanta",
+            "link": "/pages/virtual-staging-atlanta"
+          }
+        },
+        "u11": {
+          "type": "usa",
+          "settings": {
+            "label": "Florida",
+            "link": "/pages/virtual-staging-in-florida"
+          }
+        },
+        "u12": {
+          "type": "usa",
+          "settings": {
+            "label": "Tampa",
+            "link": "/pages/virtual-staging-in-tampa"
+          }
+        },
+        "u13": {
+          "type": "usa",
+          "settings": {
+            "label": "Boston",
+            "link": "/pages/virtual-staging-boston-ma"
+          }
+        },
+        "u14": {
+          "type": "usa",
+          "settings": {
+            "label": "Philadelphia",
+            "link": "/pages/virtual-staging-philadelphia"
+          }
+        },
+        "u15": {
+          "type": "usa",
+          "settings": {
+            "label": "Washington DC",
+            "link": "/pages/virtual-home-staging-in-washington-dc"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9",
+        "u10",
+        "u11",
+        "u12",
+        "u13",
+        "u14",
+        "u15"
+      ],
+      "settings": {
+        "anchor": "coverage",
+        "number": "06",
+        "eyebrow": "Where we work",
+        "heading": "A virtual staging company for Canada and the United States",
+        "text": "Bella is based in Vancouver and works entirely online, so there is no consultation to schedule. Canadian clients see prices in Canadian dollars, US clients in US dollars.",
+        "ca_title": "Canada",
+        "ca_note": "Priced in CAD",
+        "us_title": "United States",
+        "us_note": "Priced in USD",
+        "note_title": "Do staged photos have to be disclosed?",
+        "note_text": "<p><strong>Yes.</strong> Virtual staging is allowed on the MLS in Canada and the United States as long as buyers are told the photos are staged. In British Columbia the regulator, BCFSA, says altered photos should be labelled; in California, AB 723 requires a statement on or next to any digitally altered listing image. Your board sets the exact wording and placement.</p><p>Bella adds furniture and decor only, never structural changes, and every order includes disclosure guidance. See the <a href=\"/pages/resources-mls-rules-canada\">Canadian disclosure guide</a> for the rules across Canada.</p>"
+      }
+    },
+    "faq": {
+      "type": "bella-vss-faq",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "What is virtual staging?",
+            "answer": "Virtual staging is the digital furnishing of listing photos. A designer adds realistic furniture and decor to photos of empty or cluttered rooms, so buyers can picture living in the home without anything being moved into it. At Bella, an interior designer stages each photo by hand and the photos come back MLS-ready in 24 to 48 hours."
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "How much do virtual staging services cost?",
+            "answer": "Bella's virtual staging costs {vs-usd} per photo in the United States and {vs-cad} per photo in Canada, paid once. Volume discounts apply automatically at checkout: 5% off at 3 or more photos, 10% at 6 or more, 15% at 11 or more and 20% at 21 or more. There is no subscription, no minimum and no furniture rental."
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "How long does virtual staging take?",
+            "answer": "Staged photos come back in 24 to 48 hours after you upload, with the whole set delivered together. Revisions are free and unlimited for two weeks after delivery."
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "Do you offer virtual staging in Canada?",
+            "answer": "Yes. Bella Virtual is a Canadian virtual staging company based in Vancouver, BC, and we stage listings across Canada, including Vancouver, Toronto and Montreal. Canadian clients are charged in Canadian dollars, {vs-cad} per photo, and files come back ready for the MLS and Realtor.ca."
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "question": "Is the staging done by AI?",
+            "answer": "No. Every photo is staged by a professional interior designer, who places 3D furniture to the room's scale, perspective and light, rather than generated by an AI app. We add furniture and decor only, so walls, windows, floors and views stay as photographed."
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "question": "Do virtual staging photos have to be disclosed on the MLS?",
+            "answer": "Yes. Staged photos must be disclosed so buyers are not misled, and the exact rules depend on your board. In British Columbia, BCFSA says altered photos should be labelled; in California, AB 723 requires a statement on or next to digitally altered listing images. Every Bella order includes disclosure guidance."
+          }
+        },
+        "q7": {
+          "type": "qa",
+          "settings": {
+            "question": "Can you stage occupied or cluttered rooms?",
+            "answer": "Yes. Furniture removal is included free: we digitally clear the existing furniture first, then stage the empty room."
+          }
+        },
+        "q8": {
+          "type": "qa",
+          "settings": {
+            "question": "What if I don't like the result?",
+            "answer": "You get unlimited revisions for two weeks after delivery. If it still isn't right, we rework it or refund it."
+          }
+        },
+        "q9": {
+          "type": "qa",
+          "settings": {
+            "question": "How do I order?",
+            "answer": "Order online on the virtual staging page, then upload your photos right after checkout or whenever you're ready. New clients can claim a US$40 voucher on the sign-up page, subject to Bella's approval."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9"
+      ],
+      "settings": {
+        "anchor": "faq",
+        "number": "07",
+        "eyebrow": "Questions",
+        "heading": "Virtual staging services FAQ",
+        "text": "Something else? Call us and talk to the team in Vancouver.",
+        "show_phone": true,
+        "open_first": true
+      }
+    },
+    "cta": {
+      "type": "bella-end-cta",
+      "settings": {
+        "eyebrow": "Your next listing",
+        "heading": "Stage your listing this week.",
+        "text": "Order today and have designer-staged, MLS-ready photos back in 24 to 48 hours.",
+        "cta_label": "Order virtual staging",
+        "cta_link": "/products/virtual-staging",
+        "fine_print": "Upload after checkout · Unlimited revisions for two weeks · Rework or refund"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "work",
+    "pricing",
+    "process",
+    "studio",
+    "reviews",
+    "coverage",
+    "faq",
+    "cta"
+  ]
+}
