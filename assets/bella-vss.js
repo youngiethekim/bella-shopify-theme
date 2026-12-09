@@ -69,7 +69,6 @@
     var pctEl = calc.querySelector('[data-vss-pct]');
     var totalEl = calc.querySelector('[data-vss-total]');
     var noteEl = calc.querySelector('[data-vss-note]');
-    var noteBase = noteEl ? noteEl.textContent.replace(/^You save[^.]*\.\s*/, '').trim() : '';
     var tiers = Array.prototype.map.call(calc.querySelectorAll('[data-vss-tier]'), function (row) {
       return { row: row, min: +row.getAttribute('data-min'), pct: +row.getAttribute('data-pct') };
     });
@@ -96,9 +95,9 @@
       if (saved > 0) bits.push('You save ' + money(saved) + ' ' + code + ' on this order.');
       if (next) {
         var more = next.min - qty;
-        bits.push(more + ' more photo' + (more === 1 ? '' : 's') + ' takes ' + next.pct + '% off every photo.');
+        bits.push('Add ' + more + ' more photo' + (more === 1 ? '' : 's') + ' for ' + next.pct + '% off every photo.');
       }
-      if (noteEl) noteEl.textContent = (bits.length ? bits.join(' ') + ' ' : '') + noteBase;
+      if (noteEl) noteEl.textContent = bits.join(' ');
 
       if (rangeEl) {
         var rMin = +rangeEl.min, rMax = +rangeEl.max, v = Math.min(qty, rMax);

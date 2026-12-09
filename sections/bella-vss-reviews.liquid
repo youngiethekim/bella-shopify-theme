@@ -22,7 +22,7 @@
         {%- for block in reviews -%}
           <blockquote class="vss-quote" {{ block.shopify_attributes }}>
             <p>&ldquo;{{ block.settings.quote }}&rdquo;</p>
-            <footer>
+            <div class="vss-quote__by">
               <cite>{{ block.settings.name }}</cite>
               {%- if block.settings.role != blank -%}<span>{{ block.settings.role }}</span>{%- endif -%}
               {%- if block.settings.source != blank -%}
@@ -32,7 +32,7 @@
                   <span>{{ block.settings.source }}</span>
                 {%- endif -%}
               {%- endif -%}
-            </footer>
+            </div>
           </blockquote>
         {%- endfor -%}
       </div>

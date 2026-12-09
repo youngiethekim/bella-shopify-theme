@@ -4,7 +4,7 @@
 -%}
 <section class="vss vss-coverage vss-sec" id="{{ section.settings.anchor | default: 'coverage' | handle }}">
   <div class="vss-wrap">
-    <header class="vss-head">
+    <div class="vss-head">
       <div class="vss-head__main">
         <p class="vss-kicker">{% if section.settings.number != blank %}<i>{{ section.settings.number }}</i>{% endif %}<span class="vss-kicker__rule"></span>{{ section.settings.eyebrow }}</p>
         <h2 class="vss-h2">{{ section.settings.heading }}</h2>
@@ -12,7 +12,7 @@
       {%- if section.settings.text != blank -%}
         <p class="vss-head__text">{% render 'bella-vss-copy', text: section.settings.text %}</p>
       {%- endif -%}
-    </header>
+    </div>
 
     <div class="vss-cov__grid">
       <div class="vss-cov__col">

@@ -1,6 +1,6 @@
 <section class="vss vss-work vss-sec" id="{{ section.settings.anchor | default: 'work' | handle }}">
   <div class="vss-wrap">
-    <header class="vss-head">
+    <div class="vss-head">
       <div class="vss-head__main">
         <p class="vss-kicker">{% if section.settings.number != blank %}<i>{{ section.settings.number }}</i>{% endif %}<span class="vss-kicker__rule"></span>{{ section.settings.eyebrow }}</p>
         <h2 class="vss-h2">{{ section.settings.heading }}</h2>
@@ -8,7 +8,7 @@
       {%- if section.settings.text != blank -%}
         <p class="vss-head__text">{{ section.settings.text }}</p>
       {%- endif -%}
-    </header>
+    </div>
 
     <div class="vss-work__grid">
       {%- for block in section.blocks -%}
