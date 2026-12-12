@@ -285,18 +285,28 @@
     };
   })();
 
-  /* ---- free-stage popup ---- */
+  /* ---- professional discount popup ---- */
   (function () {
-    var KEY = 'bella_freestage_v1', back = document.getElementById('fsBack');
+    var KEY = 'bella_freestage_v1', SNOOZE_DAYS = 14, back = document.getElementById('fsBack');
     if (!back) return;
-    var stored = null;
-    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    var stored = '';
+    try { stored = localStorage.getItem(KEY) || ''; } catch (e) {}
     if (stored === 'done') return;
+    /* A dismissal parks the popup for SNOOZE_DAYS rather than for ever — the old
+       code wrote 'dismiss' and then only checked for 'done', so dismissers were
+       asked again on every single page load. */
+    if (stored.indexOf('snooze:') === 0) {
+      if (Date.now() - (parseInt(stored.slice(7), 10) || 0) < SNOOZE_DAYS * 864e5) return;
+    }
     var vis = document.getElementById('fsVis'), tag = document.getElementById('fsTag');
     var shown = false, fired = false, faded = false;
     function crossfade() { if (faded) return; faded = true; setInterval(function () { var on = vis.classList.toggle('show-after'); tag.textContent = on ? 'After · staged' : 'Before'; }, 2600); }
-    function open() { if (shown) return; shown = true; back.classList.add('on'); crossfade(); document.body.style.overflow = 'hidden'; }
-    function close(dismiss) { back.classList.remove('on'); document.body.style.overflow = ''; if (dismiss) { try { localStorage.setItem(KEY, 'dismiss'); } catch (e) {} } }
+    function open() {
+      if (shown) return; shown = true; back.classList.add('on'); crossfade(); document.body.style.overflow = 'hidden';
+      var em = document.getElementById('fsEmail');
+      if (em) setTimeout(function () { try { em.focus({ preventScroll: true }); } catch (e) { em.focus(); } }, 320);
+    }
+    function close(dismiss) { back.classList.remove('on'); document.body.style.overflow = ''; if (dismiss) { try { localStorage.setItem(KEY, 'snooze:' + Date.now()); } catch (e) {} } }
     document.addEventListener('mouseout', function (e) { if (!fired && e.clientY <= 0 && !e.relatedTarget) { fired = true; open(); } });
     window.addEventListener('scroll', function () {
       if (fired) return; var s = (window.scrollY + innerHeight) / document.documentElement.scrollHeight;
@@ -306,20 +316,47 @@
     document.getElementById('fsX').onclick = function () { close(true); };
     back.addEventListener('click', function (e) { if (e.target === back) close(true); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && back.classList.contains('on')) close(true); });
-    var fm = document.getElementById('fsFm');
+
+    /* Reveal the code in place. The email still reaches Shopify, but the visitor
+       never leaves the page to collect the thing they came for. */
+    var fm = document.getElementById('fsFm'), tagsEl = document.getElementById('fsTags');
+    function reveal(id) {
+      document.getElementById('fsForm').style.display = 'none';
+      var panel = document.getElementById(id);
+      panel.style.display = 'block';
+      try { localStorage.setItem(KEY, 'done'); } catch (e) {}
+      panel.focus();
+    }
     if (fm) {
       fm.addEventListener('submit', function (e) {
-        var role = document.getElementById('fsRole').value;
-        if (role === 'notpro') {
-          e.preventDefault();
-          document.getElementById('fsForm').style.display = 'none';
-          document.getElementById('fsGate').style.display = 'block';
-          return;
-        }
-        try { localStorage.setItem(KEY, 'done'); } catch (err) {}
-        /* form posts natively to Shopify's contact endpoint */
+        e.preventDefault();
+        var role = document.getElementById('fsRole').value, pro = role !== 'notpro';
+        if (tagsEl) tagsEl.value = 'newsletter, popup-' + (pro ? 'pro' : 'consumer') + ', role-' + role;
+        var go = document.getElementById('fsGo');
+        if (go) { go.disabled = true; go.textContent = 'Checking…'; }
+        var done = false;
+        function finish() { if (done) return; done = true; reveal(pro ? 'fsPro' : 'fsWelcome'); }
+        /* Best effort: a failed capture must never cost the visitor their code. */
+        try {
+          fetch(fm.getAttribute('action') || '/contact', { method: 'POST', body: new FormData(fm) }).then(finish, finish);
+        } catch (err) { finish(); }
+        setTimeout(finish, 4000);
       });
     }
+    back.querySelectorAll('.fs-copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var src = document.getElementById(b.getAttribute('data-code-for'));
+        if (!src) return;
+        var code = src.textContent.trim(), was = b.textContent;
+        function flash() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = was; }, 1800); }
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(flash, flash); return; }
+        var t = document.createElement('textarea');
+        t.value = code; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(t); flash();
+      });
+    });
   })();
 })();
 

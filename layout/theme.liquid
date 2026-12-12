@@ -92,8 +92,10 @@
     {% render 'bella-assistant' %}
   {%- endif -%}
 
-  {%- if settings.enable_freestage_popup and template.name == 'index' -%}
-    {% render 'bella-freestage' %}
+  {%- if settings.enable_freestage_popup -%}
+    {%- if settings.freestage_all_pages or template.name == 'index' -%}
+      {% render 'bella-freestage' %}
+    {%- endif -%}
   {%- endif -%}
 
   <script src="{{ 'bella.js' | asset_url }}" defer></script>

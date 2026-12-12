@@ -648,6 +648,13 @@
   .fs-ok .go:hover{background:var(--green)}
   @media(max-width:640px){.fs-modal{grid-template-columns:1fr;max-width:420px}.fs-vis{min-height:190px}.fs-body{padding:26px 22px 24px}}
   @media(prefers-reduced-motion:reduce){.fs-vis .fs-after{opacity:1}.fs-back,.fs-modal{transition:none}}
+  .fs-code{display:flex;align-items:center;gap:10px;justify-content:center;background:#F7F5F1;border:1px dashed var(--line);border-radius:9px;padding:12px 14px;margin:0 0 16px}
+  .fs-code code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;letter-spacing:.1em;color:var(--ink);font-weight:500}
+  .fs-copy{border:1px solid var(--line);background:#fff;font-family:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding:7px 11px;border-radius:7px;cursor:pointer;flex:none;transition:border-color .2s,color .2s}
+  .fs-copy:hover{border-color:var(--green);color:var(--green)}
+  .fs-ok:focus{outline:none}
+  .fs-ok h3 em{font-style:normal;color:var(--green)}
+  .fs-sub:disabled{opacity:.6;cursor:default}
 
 /* ---- Button shimmer ---- */
 /* Bella site-wide button shimmer — light sweeps across buttons. Safe: pseudo-element only, no layout shift, motion-safe. */

@@ -62,9 +62,18 @@
     ]
   },
   {
-    "name": "Free-stage popup",
+    "name": "Professional discount popup",
     "settings": [
-      { "type": "checkbox", "id": "enable_freestage_popup", "label": "Show the partner pricing popup on the homepage", "default": true, "info": "Appears on exit intent, 55% scroll, or after 30 seconds — once per visitor. Submissions arrive as contact form emails." },
+      { "type": "checkbox", "id": "enable_freestage_popup", "label": "Show the professional discount popup", "default": true, "info": "Appears on exit intent, 55% scroll, or after 30 seconds. Anyone who claims a code never sees it again; anyone who closes it is left alone for 14 days. The email is saved as a customer in Shopify, tagged with the role they picked." },
+      { "type": "checkbox", "id": "freestage_all_pages", "label": "Show it on every page, not just the homepage", "default": false, "info": "Off by default. Turn this on to also catch visitors who land on a service or city page straight from search." },
+      { "type": "header", "content": "Professional rate" },
+      { "type": "text", "id": "pro_discount_code", "label": "Discount code for professionals", "default": "PRO15", "info": "Create this exact code under Discounts in Shopify first, or the popup will hand out a code that does not work. Its combination settings there decide whether it stacks with the automatic volume discounts." },
+      { "type": "text", "id": "pro_discount_percent", "label": "Percent off to advertise", "default": "15", "info": "Shown in the popup. Make it match the code you created." },
+      { "type": "header", "content": "Everyone else" },
+      { "type": "text", "id": "welcome_discount_code", "label": "Discount code for non-professionals", "default": "WELCOME5", "info": "Shown to visitors who pick \"Not a real estate professional\". Create this one in Shopify too." },
+      { "type": "text", "id": "welcome_discount_percent", "label": "Percent off to advertise", "default": "5" },
+      { "type": "textarea", "id": "discount_terms", "label": "Fine print under the code", "default": "One code per customer on your first order. Volume discounts still apply automatically at checkout." },
+      { "type": "header", "content": "Before / after image" },
       { "type": "image_picker", "id": "freestage_before", "label": "Before image", "info": "Defaults to the bundled hero-before.jpg." },
       { "type": "image_picker", "id": "freestage_after", "label": "After image", "info": "Defaults to the bundled hero-after.jpg." }
     ]
