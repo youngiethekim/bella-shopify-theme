@@ -7,12 +7,49 @@
         <p class="bella-trust__lead">{{ section.settings.lead | escape }}</p>
       </div>
       {%- for block in section.blocks -%}
+        {%- if block.type != 'stat' -%}{%- continue -%}{%- endif -%}
         <div class="bella-trust__item" {{ block.shopify_attributes }}>
           <span class="bella-trust__stat">{{ block.settings.stat | escape | replace: '–', '⁠–⁠' }}{% if block.settings.star %} <span class="bella-trust__star" aria-hidden="true">★</span>{% endif %}</span>
           <span class="bella-trust__label">{{ block.settings.label | escape }}</span>
         </div>
       {%- endfor -%}
     </div>
+    {%- liquid
+      assign press_count = 0
+      for block in section.blocks
+        if block.type == 'press' or block.type == 'award'
+          assign press_count = press_count | plus: 1
+        endif
+      endfor
+    -%}
+    {%- if press_count > 0 -%}
+      <div class="bella-press-row">
+        {%- if section.settings.press_label != blank -%}
+          <p class="bella-press-row__label">{{ section.settings.press_label | escape }}</p>
+        {%- endif -%}
+        <ul class="bella-press-row__list" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'stat' -%}{%- continue -%}{%- endif -%}
+            <li class="bella-press-row__item bella-press-row__item--{{ block.type }}" {{ block.shopify_attributes }}>
+              {%- capture mark -%}
+                {%- if block.type == 'award' -%}
+                  <span class="bella-press-row__award"><span class="bella-press-row__award-top">{{ block.settings.title | escape }}</span><span class="bella-press-row__award-sub">{{ block.settings.subtitle | escape }}</span></span>
+                {%- elsif block.settings.logo != blank -%}
+                  {{ block.settings.logo | image_url: height: 64 | image_tag: height: 32, loading: 'lazy', alt: block.settings.name, class: 'bella-press-row__logo' }}
+                {%- else -%}
+                  <span class="bella-press-row__mark bella-press-row__mark--{{ block.settings.style }}">{{ block.settings.name | escape }}</span>
+                {%- endif -%}
+              {%- endcapture -%}
+              {%- if block.type == 'press' and block.settings.link != blank -%}
+                <a class="bella-press-row__link" href="{{ block.settings.link }}" target="_blank" rel="noopener" data-bella-track="bella_press_click" aria-label="{{ block.settings.name | escape }} (opens in a new tab)">{{ mark }}</a>
+              {%- else -%}
+                {{ mark }}
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -22,7 +59,8 @@
   "settings": [
     { "type": "text", "id": "lead", "label": "Lead line", "default": "Trusted by real estate professionals since 2020", "info": "Verify the year before publishing." },
     { "type": "color", "id": "background", "label": "Page background", "default": "#F5F1EB" },
-    { "type": "color", "id": "bar_color", "label": "Bar colour", "default": "#ECE7E0" }
+    { "type": "color", "id": "bar_color", "label": "Bar colour", "default": "#ECE7E0" },
+    { "type": "text", "id": "press_label", "label": "Press row label", "default": "As featured in" }
   ],
   "blocks": [
     {
@@ -33,17 +71,50 @@
         { "type": "checkbox", "id": "star", "label": "Show a star after the figure", "default": false },
         { "type": "text", "id": "label", "label": "Label", "default": "Google rating" },
         { "type": "paragraph", "content": "Only publish figures you can verify." }
+      ],
+      "limit": 3
+    },
+    {
+      "type": "press",
+      "name": "Press outlet",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Outlet name", "default": "Outlet" },
+        { "type": "url", "id": "link", "label": "Article link", "info": "Link to the original coverage. Leave empty to show the name without a link." },
+        { "type": "image_picker", "id": "logo", "label": "Logo (optional)", "info": "Use the outlet's official logo file. Without one, the name is set as a wordmark." },
+        { "type": "select", "id": "style", "label": "Wordmark style", "default": "serif", "options": [
+          { "value": "serif", "label": "Serif capitals" },
+          { "value": "serif-italic", "label": "Serif italic" },
+          { "value": "sans", "label": "Sans capitals" },
+          { "value": "sans-bold", "label": "Sans bold" }
+        ] },
+        { "type": "paragraph", "content": "Only add outlets that actually covered Bella, with a link to the article." }
       ]
+    },
+    {
+      "type": "award",
+      "name": "Award",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Award", "default": "Best of Houzz" },
+        { "type": "text", "id": "subtitle", "label": "Year or detail", "default": "2021" }
+      ],
+      "limit": 2
     }
   ],
-  "max_blocks": 3,
+  "max_blocks": 14,
   "presets": [
     {
       "name": "Bella trust bar",
       "blocks": [
         { "type": "stat", "settings": { "stat": "4.9", "star": true, "label": "Google rating" } },
         { "type": "stat", "settings": { "stat": "11,000+", "label": "Historical orders" } },
-        { "type": "stat", "settings": { "stat": "24–48 hrs", "label": "Turnaround" } }
+        { "type": "stat", "settings": { "stat": "24–48 hrs", "label": "Turnaround" } },
+        { "type": "press", "settings": { "name": "Fortune", "style": "serif", "link": "https://fortune.com/2020/07/05/virtual-home-staging-coronavirus-real-estate-house-hunting-apartments/" } },
+        { "type": "press", "settings": { "name": "The Globe and Mail", "style": "serif-italic", "link": "https://www.theglobeandmail.com/real-estate/article-in-some-real-estate-listings-its-hard-to-see-whats-real/" } },
+        { "type": "press", "settings": { "name": "CBC News", "style": "sans-bold" } },
+        { "type": "press", "settings": { "name": "Inman", "style": "sans", "link": "https://www.inman.com/2024/02/09/is-it-real-or-is-it-bella-staging-tech-review/" } },
+        { "type": "press", "settings": { "name": "Miami Herald", "style": "serif", "link": "https://www.miamiherald.com/news/business/real-estate-news/article277824868.html" } },
+        { "type": "press", "settings": { "name": "Storeys", "style": "sans", "link": "https://storeys.com/virtual-staging-is-changing-the-property-marketing-game/" } },
+        { "type": "award", "settings": { "title": "Best of Houzz", "subtitle": "2021" } }
       ]
     }
   ]

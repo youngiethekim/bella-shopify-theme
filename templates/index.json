@@ -1012,17 +1012,80 @@
             "star": false,
             "label": "Turnaround"
           }
+        },
+        "p1": {
+          "type": "press",
+          "settings": {
+            "name": "Fortune",
+            "style": "serif",
+            "link": "https://fortune.com/2020/07/05/virtual-home-staging-coronavirus-real-estate-house-hunting-apartments/"
+          }
+        },
+        "p2": {
+          "type": "press",
+          "settings": {
+            "name": "The Globe and Mail",
+            "style": "serif-italic",
+            "link": "https://www.theglobeandmail.com/real-estate/article-in-some-real-estate-listings-its-hard-to-see-whats-real/"
+          }
+        },
+        "p3": {
+          "type": "press",
+          "settings": {
+            "name": "CBC News",
+            "style": "sans-bold",
+            "link": ""
+          }
+        },
+        "p4": {
+          "type": "press",
+          "settings": {
+            "name": "Inman",
+            "style": "sans",
+            "link": "https://www.inman.com/2024/02/09/is-it-real-or-is-it-bella-staging-tech-review/"
+          }
+        },
+        "p5": {
+          "type": "press",
+          "settings": {
+            "name": "Miami Herald",
+            "style": "serif",
+            "link": "https://www.miamiherald.com/news/business/real-estate-news/article277824868.html"
+          }
+        },
+        "p6": {
+          "type": "press",
+          "settings": {
+            "name": "Storeys",
+            "style": "sans",
+            "link": "https://storeys.com/virtual-staging-is-changing-the-property-marketing-game/"
+          }
+        },
+        "a1": {
+          "type": "award",
+          "settings": {
+            "title": "Best of Houzz",
+            "subtitle": "2021"
+          }
         }
       },
       "block_order": [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "a1"
       ],
       "settings": {
         "lead": "Trusted by real estate professionals since 2020",
         "background": "#F5F1EB",
-        "bar_color": "#ECE7E0"
+        "bar_color": "#ECE7E0",
+        "press_label": "As featured in"
       }
     }
   },

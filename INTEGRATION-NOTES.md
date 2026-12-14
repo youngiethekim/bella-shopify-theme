@@ -62,6 +62,7 @@ personal data are sent.
 | `bella_hero_cta_click` | Hero "Stage My Photos" | `location` |
 | `bella_promo_click` | Hero "Try Your First Photo Free" | `location` |
 | `bella_header_cta_click` | Header button | `location` |
+| `bella_press_click` | "As featured in" outlet links under the trust bar | `location` |
 | `bella_compare_interact` | First drag or key press on the slider (once per load) | `location` |
 | `bella_upload_initiated` | First file chosen or dropped | `location` |
 | `bella_photos_selected` | Valid photos added | `count` |
@@ -99,3 +100,23 @@ whether that's acceptable:
   product page says "Unlimited revisions · 2 weeks").
 - **Store preview:** `shopify theme dev` couldn't run here because the sandbox
   can't reach Shopify's login. Run it locally (see README).
+
+## Press row ("As featured in")
+
+The trust bar section now ends with a press row built from `press` and
+`award` blocks. The outlets and article links come from the existing
+homepage press section (`sections/bella-press.liquid`, key `press` in
+`templates/index.json`): Fortune, The Globe and Mail, CBC News, Inman,
+Miami Herald, Storeys, plus the Best of Houzz 2021 award.
+
+- **Forbes is not included.** No Forbes coverage appears anywhere in the
+  theme's press records. To add it, open the trust bar in the theme editor,
+  add a "Press outlet" block named Forbes and paste the article URL.
+  Only do this with a real Forbes article (not a paid contributor or
+  sponsored post presented as editorial).
+- Outlets render as typeset wordmarks, not their official logos, because
+  the logo files live on the store CDN, which this environment can't reach.
+  Each block has an optional logo image_picker; uploading the official
+  logo files there swaps the wordmark for the logo (shown greyscale).
+- CBC News has no article link (the existing press section links to a
+  screenshot image), so it is shown without a link.

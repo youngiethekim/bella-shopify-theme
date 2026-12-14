@@ -311,3 +311,29 @@ header.bh-header { position: relative; top: auto; border-bottom: 0; backdrop-fil
 /* logo: the current site's letter-spaced BELLA wordmark (Jost 400, 0.5em tracking) */
 .bh-header__wordmark { font-family: var(--bella-body-font); font-weight: 400; font-size: calc(20 * var(--u)); letter-spacing: .5em; margin-right: -.5em; line-height: 1; color: var(--bella-text); }
 @media (max-width: 760px) { .bh-header__wordmark { font-size: 16px; } }
+
+/* ---------- Press row ("As featured in") ---------- */
+.bella-press-row { display: flex; align-items: center; justify-content: center; gap: calc(28 * var(--u)) calc(40 * var(--u)); flex-wrap: wrap; margin-top: calc(30 * var(--u)); }
+.bella-press-row__label { margin: 0; font-size: 12px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--bella-body-text); white-space: nowrap; }
+.bella-press-row__list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px calc(44 * var(--u)); }
+.bella-press-row__item { display: flex; align-items: center; min-height: 44px; }
+.bella-press-row__link { display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; opacity: .62; transition: opacity .2s ease; }
+.bella-press-row__link:hover, .bella-press-row__link:focus-visible { opacity: 1; }
+.bella-press-row__item > .bella-press-row__mark, .bella-press-row__item > .bella-press-row__award, .bella-press-row__item > .bella-press-row__logo { opacity: .62; }
+.bella-press-row__logo { height: 28px; width: auto; filter: grayscale(1); }
+.bella-press-row__mark { color: #2b2622; white-space: nowrap; line-height: 1; }
+.bella-press-row__mark--serif { font-family: var(--bella-heading-font, 'Bodoni Moda', Georgia, serif); font-size: clamp(19px, calc(24 * var(--u)), 26px); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-variation-settings: "opsz" 24; }
+.bella-press-row__mark--serif-italic { font-family: var(--bella-heading-font, 'Bodoni Moda', Georgia, serif); font-size: clamp(19px, calc(24 * var(--u)), 26px); font-style: italic; font-weight: 500; font-variation-settings: "opsz" 24; }
+.bella-press-row__mark--sans { font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(16px, calc(19 * var(--u)), 21px); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.bella-press-row__mark--sans-bold { font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(17px, calc(21 * var(--u)), 23px); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.bella-press-row__award { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 14px; border: 1px solid rgba(43, 38, 34, .45); border-radius: 2px; color: #2b2622; line-height: 1.05; }
+.bella-press-row__award-top { font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.bella-press-row__award-sub { font-family: var(--bella-heading-font, 'Bodoni Moda', Georgia, serif); font-size: 15px; font-weight: 500; }
+@media (max-width: 760px) {
+  .bella-press-row { flex-direction: column; gap: 12px; margin-top: 22px; }
+  .bella-press-row__label { font-size: 11px; }
+  .bella-press-row__list { gap: 2px 22px; }
+  .bella-press-row__mark--serif, .bella-press-row__mark--serif-italic { font-size: 17px; }
+  .bella-press-row__mark--sans { font-size: 14px; letter-spacing: .16em; }
+  .bella-press-row__mark--sans-bold { font-size: 15px; }
+}
