@@ -34,12 +34,12 @@ judge structure (positions, sizes, line breaks) separately from photo pixels.
 | Image ratio | ≈ 1.87 | 1.87 | yes |
 | Content width | ≈ 90–91 % | 1492 px (89.2 %), per `--bella-content-width` | yes |
 | Column gap | ≈ 30 | 30 | yes |
-| Headline | 2 lines | 2 lines at every width 375–1920 | — |
+| Headline | 2 lines | 2 lines at every width 375–1920 (Bodoni Moda 68 px) | — |
 | Gold accent | 96 × 6, r 3 | 96 × 6, r 3 | yes |
 | Primary button | ≈ 274 × 61 | 273 × 61 | yes |
 | Secondary button | ≈ 279 × 61 | 278 × 61 | yes |
 | Button gap | ≈ 16 | 16 | yes |
-| Description | 24 px, 2 lines, ≤ 570 | 24 px, 2 lines, 567 | yes |
+| Description | 24 px, 2 lines, ≤ 570 | 22 px light, 2 lines, 567 (type pass) | size changed on request |
 | Upload panel | ≈ 1240 × 134, top +42 | 1240 × 134 at y 641 (42 below hero) | yes |
 | Choose Photos | ≈ 170 × 51 | 170 × 51 | yes |
 | Trust bar | ≈ 92 % × 98, top +35 | 1492 × 98, 35 below panel | height yes; width uses the shared content width (89 %) |
@@ -47,8 +47,13 @@ judge structure (positions, sizes, line breaks) separately from photo pixels.
 
 ## Known or likely differences
 
-1. **Headline font** — DM Serif Display is the default. The theme has no licensed
-   serif (only Jost), so every candidate is an open-licence Google Font.
+1. **Headline font** — Bodoni Moda (a light, high-contrast didone) with an italic
+   second line is now the default, chosen to read as more high-end; it is sized to
+   68 px so the headline keeps its two lines. Body copy uses Jost at weight 300, and
+   nav and button labels are 16 px with slight tracking. This is a deliberate move
+   away from the written spec's 76 px heading and 24 px body, at the owner's request.
+   DM Serif Display, the previous default, is still one setting away. The theme has
+   no licensed serif (only Jost), so every candidate is an open-licence Google Font.
    `qa/comparisons/typography-candidates.png` shows six candidates at the reference
    size. The hero section's *Heading font* setting switches between the four best
    fits without code changes.

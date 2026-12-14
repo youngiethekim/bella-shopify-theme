@@ -15,6 +15,7 @@
   assign services = 'Virtual staging|/products/virtual-staging,Virtual renovation|/products/virtual-renovation-service,Furniture removal|/products/virtual-furniture-removal-and-replacement-service,3D rendering|/pages/3d-rendering-services,2D floor plans|/pages/2d-floor-plans,3D floor plans|/pages/3d-floor-plans,Photo editing|/pages/real-estate-photo-editing' | split: ','
 -%}
 {{ 'bella-homepage.css' | asset_url | stylesheet_tag }}
+{%- if s.logo == blank -%}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap">{%- endif -%}
 <header class="bh-header">
   <div class="bh-header__bar">
     <a class="bh-header__logo" href="{{ routes.root_url }}">

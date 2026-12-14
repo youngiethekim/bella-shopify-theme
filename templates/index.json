@@ -958,7 +958,7 @@
       "settings": {
         "heading_line_1": "Make every listing",
         "heading_line_2": "irresistible.",
-        "heading_font": "dm-serif",
+        "heading_font": "bodoni",
         "text": "Beautifully staged properties, designed by real interior designers and delivered in 24–48 hours.",
         "primary_label": "Stage My Photos",
         "primary_link": "/products/virtual-staging",
@@ -968,7 +968,8 @@
         "after_alt": "The same living room virtually staged with a sofa, rug, dining table and bar stools",
         "start_position": 47,
         "background": "#F5F1EB",
-        "accent": "#B89775"
+        "accent": "#B89775",
+        "italic_second_line": true
       }
     },
     "bella_upload": {

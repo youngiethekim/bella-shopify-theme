@@ -24,25 +24,25 @@
    214,
    156,
    567,
-   150
+   133
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    214,
-   354,
+   337,
    567,
-   67
+   66
   ],
   "primary": [
    214,
-   456,
+   437,
    273,
    61
   ],
   "secondary": [
    503,
-   456,
+   437,
    278,
    61
   ],
@@ -54,7 +54,7 @@
   ],
   "benefits": [
    214,
-   557,
+   538,
    567,
    43
   ],
@@ -71,9 +71,12 @@
    98
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  },
@@ -102,25 +105,25 @@
    90,
    156,
    567,
-   150
+   133
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    90,
-   355,
+   337,
    567,
-   67
+   66
   ],
   "primary": [
    90,
-   456,
+   437,
    273,
    61
   ],
   "secondary": [
    379,
-   456,
+   437,
    278,
    61
   ],
@@ -132,7 +135,7 @@
   ],
   "benefits": [
    90,
-   557,
+   538,
    567,
    43
   ],
@@ -149,9 +152,12 @@
    98
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  },
@@ -180,25 +186,25 @@
    89,
    154,
    559,
-   148
+   131
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    89,
-   350,
+   333,
    559,
-   66
+   65
   ],
   "primary": [
    89,
-   449,
+   431,
    269,
    60
   ],
   "secondary": [
    373,
-   449,
+   431,
    274,
    60
   ],
@@ -210,7 +216,7 @@
   ],
   "benefits": [
    89,
-   549,
+   531,
    559,
    42
   ],
@@ -222,14 +228,17 @@
   ],
   "trust": [
    89,
-   799,
+   798,
    1471,
    97
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  },
@@ -258,25 +267,25 @@
    77,
    134,
    488,
-   130
+   115
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    77,
-   305,
+   290,
    488,
-   58
+   57
   ],
   "primary": [
    77,
-   392,
+   377,
    235,
    53
   ],
   "secondary": [
    326,
-   392,
+   377,
    239,
    53
   ],
@@ -288,7 +297,7 @@
   ],
   "benefits": [
    77,
-   479,
+   464,
    488,
    37
   ],
@@ -300,14 +309,17 @@
   ],
   "trust": [
    77,
-   698,
+   697,
    1285,
    84
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  },
@@ -336,56 +348,59 @@
    69,
    128,
    433,
-   115
+   102
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    69,
-   283,
+   269,
    433,
-   55
+   54
   ],
   "primary": [
    69,
-   366,
+   351,
    208,
    50
   ],
   "secondary": [
    290,
-   366,
+   351,
    212,
    50
   ],
   "compare": [
    527,
-   99,
+   98,
    684,
    366
   ],
   "benefits": [
    69,
-   448,
+   434,
    433,
    35
   ],
   "upload": [
    132,
-   518,
+   504,
    1017,
    110
   ],
   "trust": [
    69,
-   656,
+   642,
    1142,
    81
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  },
@@ -405,65 +420,68 @@
    44
   ],
   "cta": [
-   809,
+   827,
    16,
-   177,
+   179,
    46
   ],
   "h1": [
    55,
    128,
    423,
-   87
+   82
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    55,
-   255,
+   250,
    423,
-   50
+   54
   ],
   "primary": [
    55,
-   333,
-   173,
+   331,
+   175,
    48
   ],
   "secondary": [
-   238,
-   333,
-   200,
+   240,
+   331,
+   203,
    48
   ],
   "compare": [
    503,
-   99,
+   98,
    466,
    249
   ],
   "benefits": [
    55,
-   414,
+   412,
    423,
    35
   ],
   "upload": [
    55,
-   483,
+   482,
    914,
    110
   ],
   "trust": [
    55,
-   622,
+   620,
    914,
    157
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  },
@@ -483,65 +501,68 @@
    44
   ],
   "cta": [
-   496,
+   493,
    16,
-   177,
+   179,
    46
   ],
   "h1": [
    41,
    128,
    685,
-   119
+   110
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    41,
-   286,
+   277,
    600,
-   56
+   60
   ],
   "primary": [
    41,
-   370,
-   197,
+   365,
+   191,
    50
   ],
   "secondary": [
-   252,
-   370,
-   227,
+   246,
+   365,
+   219,
    50
   ],
   "compare": [
    41,
-   452,
+   447,
    685,
    366
   ],
   "benefits": [
    41,
-   842,
+   838,
    685,
    35
   ],
   "upload": [
    41,
-   934,
+   929,
    685,
    110
   ],
   "trust": [
    41,
-   1072,
+   1067,
    685,
    157
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  },
@@ -561,65 +582,68 @@
    44
   ],
   "cta": [
-   195,
+   193,
    10,
-   161,
+   163,
    44
   ],
   "h1": [
    20,
    84,
    390,
-   98
+   89
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    20,
-   219,
+   211,
    390,
-   50
+   51
   ],
   "primary": [
    20,
-   292,
+   284,
    390,
    54
   ],
   "secondary": [
    20,
-   356,
+   348,
    390,
    54
   ],
   "compare": [
    20,
-   434,
+   426,
    390,
    293
   ],
   "benefits": [
    20,
-   746,
+   738,
    390,
    69
   ],
   "upload": [
    20,
-   865,
+   857,
    390,
    218
   ],
   "trust": [
    20,
-   1107,
+   1099,
    390,
    154
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  },
@@ -641,63 +665,66 @@
   "cta": [
    164,
    10,
-   161,
+   163,
    44
   ],
   "h1": [
    20,
    84,
    350,
-   89
+   81
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    20,
-   210,
+   202,
    350,
-   76
+   51
   ],
   "primary": [
    20,
-   308,
+   275,
    350,
    54
   ],
   "secondary": [
    20,
-   372,
+   339,
    350,
    54
   ],
   "compare": [
    20,
-   450,
+   417,
    350,
    263
   ],
   "benefits": [
    20,
-   732,
+   700,
    350,
    69
   ],
   "upload": [
    20,
-   851,
+   819,
    350,
    218
   ],
   "trust": [
    20,
-   1093,
+   1061,
    350,
    152
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  },
@@ -719,63 +746,66 @@
   "cta": [
    164,
    10,
-   161,
+   163,
    44
   ],
   "h1": [
    20,
    84,
    335,
-   86
+   78
   ],
   "h1Lines": 2,
-  "h1Font": "\"DM Serif Display\"",
+  "h1Font": "\"Bodoni Moda\"",
   "text": [
    20,
-   207,
+   199,
    335,
-   76
+   77
   ],
   "primary": [
    20,
-   304,
+   298,
    335,
    54
   ],
   "secondary": [
    20,
-   368,
+   362,
    335,
    54
   ],
   "compare": [
    20,
-   446,
+   440,
    335,
    251
   ],
   "benefits": [
    20,
-   718,
+   711,
    335,
    69
   ],
   "upload": [
    20,
-   815,
+   808,
    335,
-   240
+   218
   ],
   "trust": [
    20,
-   1100,
+   1072,
    335,
    151
   ],
   "fontsLoaded": [
+   "Jost 300",
    "Jost 400",
    "Jost 500",
-   "DM Serif Display 400"
+   "Bodoni Moda 400",
+   "Bodoni Moda 400",
+   "Bodoni Moda 400"
   ],
   "errors": []
  }

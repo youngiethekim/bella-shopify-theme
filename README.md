@@ -86,7 +86,7 @@ Then open `qa/preview/index.html`. `node functional.mjs` expects a folder holdin
 ### Approval checklist
 
 - [ ] Approved reference committed to `references/` and `npm run compare` reviewed
-- [ ] Headline font chosen (hero setting; see `qa/comparisons/typography-candidates.png`)
+- [ ] Headline font approved: Bodoni Moda with an italic second line (hero setting; see `qa/comparisons/typography-candidates.png`)
 - [ ] Official logo uploaded in Header settings
 - [ ] "Try Your First Photo Free": wording approved against the $40 voucher, relabelled, or hidden
 - [ ] Trust figures verified: since 2020, 4.9 Google, 11,000+ orders, free revisions
