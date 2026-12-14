@@ -112,7 +112,7 @@
  {
   "name": "mobile content order matches spec",
   "pass": true,
-  "detail": "84 < 199 < 298 < 362 < 440 < 711 < 830 < 1072"
+  "detail": "84 < 199 < 298 < 362 < 440 < 711 < 830 < 1071"
  },
  {
   "name": "visible touch targets ≥ 44px",
