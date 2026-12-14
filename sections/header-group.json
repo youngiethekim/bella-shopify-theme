@@ -4,8 +4,12 @@
   "sections": {
     "header": {
       "type": "bella-header",
-      "settings": {}
+      "settings": {
+        "home_editorial": true
+      }
     }
   },
-  "order": ["header"]
+  "order": [
+    "header"
+  ]
 }

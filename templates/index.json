@@ -53,7 +53,8 @@
         "heading": "Virtual Staging & 3D Rendering for Real Estate",
         "heading_em": "across Canada and the US.",
         "subtext": "Bella is the visual marketing department for real estate professionals across Canada and the US: virtual home staging services, 3D rendering, floor plans and photo editing, handled by real interior designers. Everything your listing needs to sell, MLS-ready in 24 to 48 hours, from {price:virtual-staging} a photo."
-      }
+      },
+      "disabled": true
     },
     "trust": {
       "type": "bella-trust-quote",
@@ -920,9 +921,114 @@
         "text": "Services, pricing and honest comparisons of virtual staging companies and apps.",
         "menu": "related-virtual-staging"
       }
+    },
+    "bella_hero": {
+      "type": "bella-home-hero",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bolt",
+            "line_1": "24–48 hr",
+            "line_2": "turnaround"
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "revisions",
+            "line_1": "Free",
+            "line_2": "revisions"
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "line_1": "Designer",
+            "line_2": "quality"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading_line_1": "Make every listing",
+        "heading_line_2": "irresistible.",
+        "heading_font": "dm-serif",
+        "text": "Beautifully staged properties, designed by real interior designers and delivered in 24–48 hours.",
+        "primary_label": "Stage My Photos",
+        "primary_link": "/products/virtual-staging",
+        "secondary_label": "Try Your First Photo Free",
+        "secondary_link": "/pages/sign-up",
+        "before_alt": "Empty open-plan living room with mountain-view windows, before virtual staging",
+        "after_alt": "The same living room virtually staged with a sofa, rug, dining table and bar stools",
+        "start_position": 47,
+        "background": "#F5F1EB",
+        "accent": "#B89775"
+      }
+    },
+    "bella_upload": {
+      "type": "bella-photo-upload",
+      "settings": {
+        "heading": "Upload Your Property Photos",
+        "subtext": "Drag & drop photos here or click to upload",
+        "button_label": "Choose Photos",
+        "continue_label": "Continue to order",
+        "continue_note": "You’ll upload the full-size files right after checkout.",
+        "accept": "image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif",
+        "max_files": 50,
+        "max_mb": 50,
+        "background": "#F5F1EB"
+      }
+    },
+    "bella_trust": {
+      "type": "bella-trust-bar",
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "stat": "4.9",
+            "star": true,
+            "label": "Google rating"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "stat": "11,000+",
+            "star": false,
+            "label": "Historical orders"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "stat": "24–48 hrs",
+            "star": false,
+            "label": "Turnaround"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "lead": "Trusted by real estate professionals since 2020",
+        "background": "#F5F1EB",
+        "bar_color": "#ECE7E0"
+      }
     }
   },
   "order": [
+    "bella_hero",
+    "bella_upload",
+    "bella_trust",
     "hero",
     "trust",
     "who",

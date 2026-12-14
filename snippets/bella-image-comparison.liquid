@@ -1,0 +1,56 @@
+{%- comment -%}
+  Before / after comparison: two stacked photos, the "before" clipped by the
+  --pos custom property. A real range input gives keyboard and screen-reader
+  control; pointer/touch dragging anywhere on the photo is added by
+  bella-image-comparison.js. Without JS the range input still works.
+
+  Accepts:
+    before / after          - Shopify image objects (optional)
+    before_stem / after_stem   - theme asset stem with -800/-1200/-1800.webp copies (preferred fallback)
+    before_asset / after_asset - single theme asset used when no image or stem is set
+    before_alt / after_alt  - alt text
+    start                   - starting position, 0-100 (default 47)
+    width / height          - intrinsic size of the asset fallbacks
+    eager                   - true for the above-the-fold instance
+    sizes                   - sizes attribute
+{%- endcomment -%}
+{%- liquid
+  assign start = start | default: 47
+  assign sizes = sizes | default: '(min-width: 761px) 54vw, 100vw'
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+  assign w = width | default: 2000
+  assign h = height | default: 1333
+-%}
+<div class="bic" data-bella-compare style="--pos: {{ start }}%;">
+  {%- if after != blank -%}
+    {{ after | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1500, 1800', sizes: sizes, alt: after_alt, loading: loading, fetchpriority: priority }}
+  {%- else -%}
+    {%- if after_stem != blank -%}
+      <img src="{{ after_stem | append: '-1200.webp' | asset_url }}" srcset="{{ after_stem | append: '-800.webp' | asset_url }} 800w, {{ after_stem | append: '-1200.webp' | asset_url }} 1200w, {{ after_stem | append: '-1800.webp' | asset_url }} 1800w" sizes="{{ sizes }}" alt="{{ after_alt | escape }}" width="{{ w }}" height="{{ h }}" loading="{{ loading }}" fetchpriority="{{ priority }}" decoding="async">
+    {%- else -%}
+      <img src="{{ after_asset | asset_url }}" alt="{{ after_alt | escape }}" width="{{ w }}" height="{{ h }}" loading="{{ loading }}" fetchpriority="{{ priority }}" decoding="async">
+    {%- endif -%}
+  {%- endif -%}
+  <div class="bic__before">
+    {%- if before != blank -%}
+      {{ before | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1500, 1800', sizes: sizes, alt: before_alt, loading: loading, fetchpriority: priority }}
+    {%- else -%}
+      {%- if before_stem != blank -%}
+      <img src="{{ before_stem | append: '-1200.webp' | asset_url }}" srcset="{{ before_stem | append: '-800.webp' | asset_url }} 800w, {{ before_stem | append: '-1200.webp' | asset_url }} 1200w, {{ before_stem | append: '-1800.webp' | asset_url }} 1800w" sizes="{{ sizes }}" alt="{{ before_alt | escape }}" width="{{ w }}" height="{{ h }}" loading="{{ loading }}" fetchpriority="{{ priority }}" decoding="async">
+    {%- else -%}
+      <img src="{{ before_asset | asset_url }}" alt="{{ before_alt | escape }}" width="{{ w }}" height="{{ h }}" loading="{{ loading }}" fetchpriority="{{ priority }}" decoding="async">
+    {%- endif -%}
+    {%- endif -%}
+  </div>
+  <input class="bic__range" type="range" min="0" max="100" step="1" value="{{ start }}" aria-label="{{ label | default: 'Compare before and after staging' | escape }}" aria-valuetext="{{ start }}% before">
+  <div class="bic__divider" aria-hidden="true">
+    <span class="bic__handle"><svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M17 1l6 6-6 6"/></svg></span>
+  </div>
+  <span class="bic__label bic__label--before" aria-hidden="true">{{ before_label | default: 'Before' }}</span>
+  <span class="bic__label bic__label--after" aria-hidden="true">{{ after_label | default: 'After' }}</span>
+</div>

@@ -1,0 +1,12 @@
+{%- comment -%}
+  Thin-stroke olive icons for the homepage hero benefits.
+  Accepts: icon - 'bolt' | 'revisions' | 'shield'
+{%- endcomment -%}
+{%- case icon -%}
+  {%- when 'bolt' -%}
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 3 6.5 18H16l-2 11L25.5 14H16l2-11z"/></svg>
+  {%- when 'revisions' -%}
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M26.5 13A11 11 0 0 0 6.3 10.5"/><path d="M5.5 19a11 11 0 0 0 20.2 2.5"/><path d="M6 4.5v6h6"/><path d="M26 27.5v-6h-6"/></svg>
+  {%- when 'shield' -%}
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 3.5 5.5 7.5v8c0 6.6 4.4 11 10.5 13 6.1-2 10.5-6.4 10.5-13v-8L16 3.5z"/><path d="m11.5 16 3.2 3.2 6-6.4"/></svg>
+{%- endcase -%}

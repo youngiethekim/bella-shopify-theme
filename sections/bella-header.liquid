@@ -1,3 +1,6 @@
+{%- if template.name == 'index' and section.settings.home_editorial -%}
+  {%- render 'bella-header-editorial', s: section.settings -%}
+{%- else -%}
 <header>
   <div class="nav">
     <a class="mark" href="{{ routes.root_url }}">
@@ -79,6 +82,7 @@
     {%- endif -%}
   </nav>
 </header>
+{%- endif -%}
 
 {% schema %}
 {
@@ -90,7 +94,12 @@
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get started" },
     { "type": "checkbox", "id": "show_market", "label": "Show region / currency switcher", "info": "Hidden automatically unless the shop has more than one market.", "default": true },
     { "type": "text", "id": "market_codes", "label": "Regions to offer", "info": "Comma-separated ISO country codes, one per currency you sell in. Empty falls back to US,CA,GB,AU.", "default": "US,CA,GB,AU" },
-    { "type": "url", "id": "cta_link", "label": "Button link" }
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "header", "content": "Homepage redesign" },
+    { "type": "checkbox", "id": "home_editorial", "label": "Use the redesigned header on the homepage", "default": false, "info": "Other pages keep the current header." },
+    { "type": "link_list", "id": "home_menu", "label": "Homepage menu (optional)", "info": "A link with child links becomes a dropdown. Empty uses the built-in list: Virtual Staging, Services, Our Work, Pricing, For Businesses." },
+    { "type": "text", "id": "home_cta_label", "label": "Homepage button label", "default": "Stage My Photos" },
+    { "type": "url", "id": "home_cta_link", "label": "Homepage button link", "info": "Defaults to the virtual staging order page." }
   ]
 }
 {% endschema %}

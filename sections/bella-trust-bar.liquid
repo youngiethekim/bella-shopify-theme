@@ -1,0 +1,50 @@
+{{ 'bella-homepage.css' | asset_url | stylesheet_tag }}
+<section class="bella-home bella-trust" style="--bella-background: {{ section.settings.background }}; --bella-surface: {{ section.settings.bar_color }};" aria-label="{{ section.settings.lead | escape }}">
+  <div class="bella-home__wrap">
+    <div class="bella-trust__bar">
+      <div class="bella-trust__item">
+        <p class="bella-trust__lead">{{ section.settings.lead | escape }}</p>
+      </div>
+      {%- for block in section.blocks -%}
+        <div class="bella-trust__item" {{ block.shopify_attributes }}>
+          <span class="bella-trust__stat">{{ block.settings.stat | escape | replace: '–', '⁠–⁠' }}{% if block.settings.star %} <span class="bella-trust__star" aria-hidden="true">★</span>{% endif %}</span>
+          <span class="bella-trust__label">{{ block.settings.label | escape }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bella trust bar",
+  "settings": [
+    { "type": "text", "id": "lead", "label": "Lead line", "default": "Trusted by real estate professionals since 2020", "info": "Verify the year before publishing." },
+    { "type": "color", "id": "background", "label": "Page background", "default": "#F5F1EB" },
+    { "type": "color", "id": "bar_color", "label": "Bar colour", "default": "#ECE7E0" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "settings": [
+        { "type": "text", "id": "stat", "label": "Figure", "default": "4.9" },
+        { "type": "checkbox", "id": "star", "label": "Show a star after the figure", "default": false },
+        { "type": "text", "id": "label", "label": "Label", "default": "Google rating" },
+        { "type": "paragraph", "content": "Only publish figures you can verify." }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Bella trust bar",
+      "blocks": [
+        { "type": "stat", "settings": { "stat": "4.9", "star": true, "label": "Google rating" } },
+        { "type": "stat", "settings": { "stat": "11,000+", "label": "Historical orders" } },
+        { "type": "stat", "settings": { "stat": "24–48 hrs", "label": "Turnaround" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

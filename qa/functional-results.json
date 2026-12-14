@@ -1,0 +1,142 @@
+[
+ {
+  "name": "slider starts at 47%",
+  "pass": true,
+  "detail": "47"
+ },
+ {
+  "name": "mouse drag moves divider",
+  "pass": true,
+  "detail": "80.00000272749489"
+ },
+ {
+  "name": "keyboard arrows move divider",
+  "pass": true,
+  "detail": "78"
+ },
+ {
+  "name": "Home key goes to 0%",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "before image clipped by --pos",
+  "pass": true,
+  "detail": "inset(0px 100% 0px 0px)"
+ },
+ {
+  "name": "images fill frame with object-fit: cover (no stretch)",
+  "pass": true,
+  "detail": "1.8703516275425252 cover"
+ },
+ {
+  "name": "Services dropdown opens",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Services dropdown has service links",
+  "pass": true,
+  "detail": "/products/virtual-staging /products/virtual-renovation-service /products/virtual-furniture-removal-and-replacement-service /pages/3d-rendering-services /pages/2d-floor-plans /pages/3d-floor-plans /pages/real-estate-photo-editing /our-services"
+ },
+ {
+  "name": "Escape closes dropdown",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "header + hero links present",
+  "pass": true,
+  "detail": "Bella → / | Virtual Staging → /pages/virtual-staging-services | Virtual staging → /products/virtual-staging | Virtual renovation → /products/virtual-renovation-service | Furniture removal → /products/virtual-furniture-removal-and-replacement-service | 3D rendering → /pages/3d-rendering-services | 2D floor plans → /pages/2d-floor-plans | 3D floor plans → /pages/3d-floor-plans | Photo editing → /pages/real-estate-photo-editing | All services → /our-services | Our Work → /pages/portfolio | Pricing → /pages/pricing | For Businesses → /pages/partnership | Sign In → /account/login | Stage My Photos → → /products/virtual-staging | Virtual Staging → /pages/virtual-staging-services | Virtual staging → /products/virtual-staging | Virtual renovation → /products/virtual-renovation-service | Furniture removal → /products/virtual-furniture-removal-and-replacement-service | 3D rendering → /pages/3d-rendering-services | 2D floor plans → /pages/2d-floor-plans | 3D floor plans → /pages/3d-floor-plans | Photo editing → /pages/real-estate-photo-editing | Our Work → /pages/portfolio | Pricing → /pages/pricing | For Businesses → /pages/partnership | Sign In → /account/login | Stage My Photos → → /products/virtual-staging | Stage My Photos → → /products/virtual-staging | Try Your First Photo Free → /pages/sign-up"
+ },
+ {
+  "name": "one H1 in redesigned sections",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "valid photos previewed, invalid rejected",
+  "pass": true,
+  "detail": "2 previews"
+ },
+ {
+  "name": "rejection explained in role=alert",
+  "pass": true,
+  "detail": "1 file isn’t a supported photo type (JPG, PNG, WebP or HEIC)."
+ },
+ {
+  "name": "continue link carries photo count",
+  "pass": true,
+  "detail": "/products/virtual-staging?quantity=2"
+ },
+ {
+  "name": "status never claims an upload happened",
+  "pass": true,
+  "detail": "2 photos ready. Not uploaded yet — you’ll send the full-size files after checkout."
+ },
+ {
+  "name": "duplicate file not added twice",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "remove button removes a photo",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "count updates after removal",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "drag and drop adds photos",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "analytics events fired",
+  "pass": true,
+  "detail": "bella_compare_interact, bella_upload_initiated, bella_upload_failed, bella_photos_selected, bella_photos_selected"
+ },
+ {
+  "name": "no JS errors (desktop)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no horizontal scroll at 375",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "mobile content order matches spec",
+  "pass": true,
+  "detail": "84 < 207 < 304 < 368 < 446 < 718 < 837 < 1100"
+ },
+ {
+  "name": "visible touch targets ≥ 44px",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "touch drag moves divider",
+  "pass": true,
+  "detail": "25"
+ },
+ {
+  "name": "mobile menu opens",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "mobile menu has order CTA",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no JS errors (mobile)",
+  "pass": true,
+  "detail": ""
+ }
+]

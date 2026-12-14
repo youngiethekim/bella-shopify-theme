@@ -1,0 +1,140 @@
+{{ 'bella-homepage.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign font_href = 'family=DM+Serif+Display&display=swap'
+  case section.settings.heading_font
+    when 'libre-caslon'
+      assign font_href = 'family=Libre+Caslon+Display&display=swap'
+      assign font_stack = "'Libre Caslon Display', Georgia, serif"
+    when 'cormorant'
+      assign font_href = 'family=Cormorant+Garamond:wght@500&display=swap'
+      assign font_stack = "'Cormorant Garamond', Georgia, serif"
+    when 'fraunces'
+      assign font_href = 'family=Fraunces:opsz,wght@9..144,400&display=swap'
+      assign font_stack = "'Fraunces', Georgia, serif"
+    else
+      assign font_stack = "'DM Serif Display', Georgia, serif"
+  endcase
+-%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ font_href }}">
+<section
+  class="bella-home bella-hero2"
+  id="bella-hero-{{ section.id }}"
+  style="--bella-background: {{ section.settings.background }}; --bella-gold: {{ section.settings.accent }}; --bella-heading-font: {{ font_stack }};"
+  aria-labelledby="BellaHeroHeading-{{ section.id }}"
+>
+  {%- if section.settings.foliage != blank -%}
+    {{ section.settings.foliage | image_url: width: 760 | image_tag: class: 'bella-hero2__foliage', alt: '', loading: 'lazy', aria-hidden: 'true' }}
+  {%- endif -%}
+  <div class="bella-home__wrap">
+    <div class="bella-hero2__grid">
+      <div class="bella-hero2__copy">
+        <h1 class="bella-hero2__heading" id="BellaHeroHeading-{{ section.id }}">
+          <span class="bella-hero2__line">{{ section.settings.heading_line_1 | escape }}</span>
+          {%- if section.settings.heading_line_2 != blank %} <span class="bella-hero2__line">{{ section.settings.heading_line_2 | escape }}</span>{% endif -%}
+        </h1>
+        <span class="bella-hero2__accent" aria-hidden="true"></span>
+        {%- if section.settings.text != blank -%}
+          <p class="bella-hero2__text">{{ section.settings.text | escape | replace: '–', '⁠–⁠' }}</p>
+        {%- endif -%}
+        <div class="bella-hero2__ctas">
+          {%- if section.settings.primary_label != blank -%}
+            <a class="bella-btn bella-btn--primary" href="{{ section.settings.primary_link | default: '/products/virtual-staging' }}" data-bella-track="bella_hero_cta_click">
+              {{ section.settings.primary_label | escape }} <span class="bella-btn__arrow" aria-hidden="true">→</span>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.secondary_label != blank and section.settings.secondary_link != blank -%}
+            <a class="bella-btn bella-btn--outline" href="{{ section.settings.secondary_link }}" data-bella-track="bella_promo_click">{{ section.settings.secondary_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="bella-hero2__media">
+        {%- render 'bella-image-comparison',
+          before: section.settings.before_image,
+          after: section.settings.after_image,
+          before_stem: 'bella-hero-before',
+          after_stem: 'bella-hero-after',
+          before_asset: 'hero-before.jpg',
+          after_asset: 'hero-after.jpg',
+          before_alt: section.settings.before_alt,
+          after_alt: section.settings.after_alt,
+          start: section.settings.start_position,
+          eager: true,
+          sizes: '(min-width: 761px) 54vw, calc(100vw - 40px)'
+        -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="bella-hero2__benefits">
+          {%- for block in section.blocks -%}
+            <li class="bella-hero2__benefit" {{ block.shopify_attributes }}>
+              {%- render 'bella-benefit-icon', icon: block.settings.icon -%}
+              <span>{{ block.settings.line_1 | escape | replace: '–', '⁠–⁠' }}{% if block.settings.line_2 != blank %}<br> {{ block.settings.line_2 | escape }}{% endif %}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+<script src="{{ 'bella-image-comparison.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Bella hero (redesign)",
+  "class": "bella-home-section",
+  "settings": [
+    { "type": "header", "content": "Headline" },
+    { "type": "text", "id": "heading_line_1", "label": "Heading — line 1", "default": "Make every listing" },
+    { "type": "text", "id": "heading_line_2", "label": "Heading — line 2", "default": "irresistible." },
+    { "type": "select", "id": "heading_font", "label": "Heading font", "default": "dm-serif", "options": [
+      { "value": "dm-serif", "label": "DM Serif Display" },
+      { "value": "libre-caslon", "label": "Libre Caslon Display" },
+      { "value": "cormorant", "label": "Cormorant Garamond" },
+      { "value": "fraunces", "label": "Fraunces" }
+    ], "info": "All are open-licence Google Fonts. Pick the closest match to the approved design." },
+    { "type": "textarea", "id": "text", "label": "Description", "default": "Beautifully staged properties, designed by real interior designers and delivered in 24–48 hours." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Stage My Photos" },
+    { "type": "url", "id": "primary_link", "label": "Primary button link", "info": "Defaults to the virtual staging order page." },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Try Your First Photo Free" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary button link", "info": "The button is hidden until this is set. Point it only at a live, approved free-photo offer." },
+    { "type": "header", "content": "Before / after" },
+    { "type": "image_picker", "id": "before_image", "label": "Before photo (empty room)", "info": "Same room and camera position as the after photo. Defaults to the bundled hero-before.jpg." },
+    { "type": "text", "id": "before_alt", "label": "Before photo alt text", "default": "Empty open-plan living room with mountain-view windows, before virtual staging" },
+    { "type": "image_picker", "id": "after_image", "label": "After photo (staged)", "info": "Defaults to the bundled hero-after.jpg." },
+    { "type": "text", "id": "after_alt", "label": "After photo alt text", "default": "The same living room virtually staged with a sofa, rug, dining table and bar stools" },
+    { "type": "range", "id": "start_position", "label": "Starting divider position", "min": 10, "max": 90, "step": 1, "unit": "%", "default": 47 },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F5F1EB" },
+    { "type": "color", "id": "accent", "label": "Accent (short line under heading)", "default": "#B89775" },
+    { "type": "image_picker", "id": "foliage", "label": "Decorative foliage (optional)", "info": "Transparent PNG/WebP, shown softly blurred in the lower-left corner. Leave empty to hide." }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "bolt", "options": [
+          { "value": "bolt", "label": "Lightning bolt" },
+          { "value": "revisions", "label": "Revision arrows" },
+          { "value": "shield", "label": "Shield with check" }
+        ] },
+        { "type": "text", "id": "line_1", "label": "Line 1", "default": "24–48 hr" },
+        { "type": "text", "id": "line_2", "label": "Line 2", "default": "turnaround" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Bella hero (redesign)",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "bolt", "line_1": "24–48 hr", "line_2": "turnaround" } },
+        { "type": "benefit", "settings": { "icon": "revisions", "line_1": "Free", "line_2": "revisions" } },
+        { "type": "benefit", "settings": { "icon": "shield", "line_1": "Designer", "line_2": "quality" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

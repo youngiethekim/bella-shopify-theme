@@ -45,7 +45,8 @@
     <meta name="robots" content="noindex,follow">
   {%- endunless -%}
   {%- if request.page_type == 'index' -%}
-    <link rel="preload" as="image" href="{{ 'hero-before.jpg' | asset_url }}" fetchpriority="high">
+    {%- comment -%} The redesigned hero (bella-home-hero) paints the before/after WebP pair; the old video hero used hero-before.jpg. {%- endcomment -%}
+    <link rel="preload" as="image" href="{{ 'bella-hero-after-1200.webp' | asset_url }}" imagesrcset="{{ 'bella-hero-after-800.webp' | asset_url }} 800w, {{ 'bella-hero-after-1200.webp' | asset_url }} 1200w, {{ 'bella-hero-after-1800.webp' | asset_url }} 1800w" imagesizes="(min-width: 761px) 54vw, calc(100vw - 40px)" fetchpriority="high">
   {%- endif -%}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

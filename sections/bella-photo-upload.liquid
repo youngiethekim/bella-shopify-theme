@@ -1,0 +1,71 @@
+{{ 'bella-homepage.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign order_url = section.settings.order_link | default: '/products/virtual-staging'
+-%}
+<section class="bella-home bella-upload" style="--bella-background: {{ section.settings.background }};" aria-labelledby="BellaUploadHeading-{{ section.id }}">
+  <div class="bella-home__wrap">
+    <div
+      class="bella-upload__panel"
+      data-bella-upload
+      data-order-url="{{ order_url | escape }}"
+      data-max-files="{{ section.settings.max_files }}"
+      data-max-mb="{{ section.settings.max_mb }}"
+      data-accept="{{ section.settings.accept | escape }}"
+      data-tray="BellaUploadTray-{{ section.id }}"
+    >
+      <svg class="bella-upload__icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M46 46h3a11 11 0 0 0 1.6-21.9A16 16 0 0 0 19.4 20 13 13 0 0 0 17 46h3"/><path d="M32 52V30"/><path d="m24 37 8-8 8 8"/></svg>
+      <div class="bella-upload__copy">
+        <h2 class="bella-upload__heading" id="BellaUploadHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        <p class="bella-upload__sub" id="BellaUploadHint-{{ section.id }}">{{ section.settings.subtext | escape }}</p>
+      </div>
+      <label class="bella-btn bella-btn--olive bella-upload__btn" for="BellaUploadInput-{{ section.id }}">{{ section.settings.button_label | escape }}</label>
+      <input class="bella-sr" type="file" id="BellaUploadInput-{{ section.id }}" multiple accept="{{ section.settings.accept | escape }}" aria-describedby="BellaUploadHint-{{ section.id }}">
+      <span class="bella-upload__sep" aria-hidden="true"></span>
+      <div class="bella-upload__thumbs" aria-hidden="true">
+        <span class="bella-upload__thumb bella-upload__thumb--a">
+          {%- if section.settings.thumb_before != blank -%}{{ section.settings.thumb_before | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}{%- else -%}<img src="{{ 'bella-thumb-bedroom-before.webp' | asset_url }}" alt="" width="240" height="180" loading="lazy">{%- endif -%}
+        </span>
+        <svg class="bella-upload__arrow" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17C9 6 21 4 30 10"/><path d="m25 5 5 5-6 3"/></svg>
+        <span class="bella-upload__thumb bella-upload__thumb--b">
+          {%- if section.settings.thumb_after != blank -%}{{ section.settings.thumb_after | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}{%- else -%}<img src="{{ 'bella-thumb-bedroom-after.webp' | asset_url }}" alt="" width="240" height="180" loading="lazy">{%- endif -%}
+        </span>
+      </div>
+    </div>
+
+    <div class="bella-upload__tray" id="BellaUploadTray-{{ section.id }}" hidden>
+      <p class="bella-upload__error" role="alert" data-error></p>
+      <p class="bella-upload__status" aria-live="polite" data-status></p>
+      <ul class="bella-upload__list" data-list></ul>
+      <div class="bella-upload__next">
+        <a class="bella-btn bella-btn--primary" href="{{ order_url }}" data-continue>{{ section.settings.continue_label | escape }} <span class="bella-btn__arrow" aria-hidden="true">→</span></a>
+        <p class="bella-upload__note">{{ section.settings.continue_note | escape }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ 'bella-image-comparison.js' | asset_url }}" defer></script>
+<script src="{{ 'bella-photo-upload.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Bella photo upload",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Upload Your Property Photos" },
+    { "type": "text", "id": "subtext", "label": "Supporting text", "default": "Drag & drop photos here or click to upload" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Choose Photos" },
+    { "type": "image_picker", "id": "thumb_before", "label": "Decorative thumbnail — empty room" },
+    { "type": "image_picker", "id": "thumb_after", "label": "Decorative thumbnail — staged room" },
+    { "type": "header", "content": "After photos are chosen" },
+    { "type": "paragraph", "content": "Photos are previewed in the browser only. Nothing is uploaded from this panel: customers still send their photos through the existing after-checkout upload. The count they chose is passed to the order page as ?quantity=N." },
+    { "type": "text", "id": "continue_label", "label": "Continue button label", "default": "Continue to order" },
+    { "type": "text", "id": "continue_note", "label": "Note beside the button", "default": "You’ll upload the full-size files right after checkout." },
+    { "type": "url", "id": "order_link", "label": "Order page", "info": "Defaults to /products/virtual-staging" },
+    { "type": "header", "content": "File rules" },
+    { "type": "text", "id": "accept", "label": "Accepted file types", "default": "image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif", "info": "Match what the after-checkout upload accepts." },
+    { "type": "range", "id": "max_files", "label": "Most photos per order", "min": 5, "max": 100, "step": 5, "default": 50 },
+    { "type": "range", "id": "max_mb", "label": "Largest file (MB)", "min": 5, "max": 100, "step": 5, "default": 50 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F5F1EB" }
+  ],
+  "presets": [{ "name": "Bella photo upload" }]
+}
+{% endschema %}

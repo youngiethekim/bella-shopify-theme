@@ -1,0 +1,16 @@
+{
+  "name": "bella-visual-qa",
+  "private": true,
+  "description": "Local visual QA for the Bella homepage redesign. Not part of the Shopify theme.",
+  "scripts": {
+    "preview": "node build-preview.mjs",
+    "shots": "node shoot.mjs",
+    "compare": "node compare.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "liquidjs": "^10.31.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0"
+  }
+}
