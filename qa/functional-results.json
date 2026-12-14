@@ -47,7 +47,7 @@
  {
   "name": "header + hero links present",
   "pass": true,
-  "detail": "Bella → / | Virtual Staging → /pages/virtual-staging-services | Virtual staging → /products/virtual-staging | Virtual renovation → /products/virtual-renovation-service | Furniture removal → /products/virtual-furniture-removal-and-replacement-service | 3D rendering → /pages/3d-rendering-services | 2D floor plans → /pages/2d-floor-plans | 3D floor plans → /pages/3d-floor-plans | Photo editing → /pages/real-estate-photo-editing | All services → /our-services | Our Work → /pages/portfolio | Pricing → /pages/pricing | For Businesses → /pages/partnership | Sign In → /account/login | Stage My Photos → → /products/virtual-staging | Virtual Staging → /pages/virtual-staging-services | Virtual staging → /products/virtual-staging | Virtual renovation → /products/virtual-renovation-service | Furniture removal → /products/virtual-furniture-removal-and-replacement-service | 3D rendering → /pages/3d-rendering-services | 2D floor plans → /pages/2d-floor-plans | 3D floor plans → /pages/3d-floor-plans | Photo editing → /pages/real-estate-photo-editing | Our Work → /pages/portfolio | Pricing → /pages/pricing | For Businesses → /pages/partnership | Sign In → /account/login | Stage My Photos → → /products/virtual-staging | Stage My Photos → → /products/virtual-staging | Try Your First Photo Free → /pages/sign-up"
+  "detail": "BELLA → / | Virtual Staging → /pages/virtual-staging-services | Virtual staging → /products/virtual-staging | Virtual renovation → /products/virtual-renovation-service | Furniture removal → /products/virtual-furniture-removal-and-replacement-service | 3D rendering → /pages/3d-rendering-services | 2D floor plans → /pages/2d-floor-plans | 3D floor plans → /pages/3d-floor-plans | Photo editing → /pages/real-estate-photo-editing | All services → /our-services | Our Work → /pages/portfolio | Pricing → /pages/pricing | For Businesses → /pages/partnership | Sign In → /account/login | Stage My Photos → → /products/virtual-staging | Virtual Staging → /pages/virtual-staging-services | Virtual staging → /products/virtual-staging | Virtual renovation → /products/virtual-renovation-service | Furniture removal → /products/virtual-furniture-removal-and-replacement-service | 3D rendering → /pages/3d-rendering-services | 2D floor plans → /pages/2d-floor-plans | 3D floor plans → /pages/3d-floor-plans | Photo editing → /pages/real-estate-photo-editing | Our Work → /pages/portfolio | Pricing → /pages/pricing | For Businesses → /pages/partnership | Sign In → /account/login | Stage My Photos → → /products/virtual-staging | Stage My Photos → → /products/virtual-staging | Try Your First Photo Free → /pages/sign-up"
  },
  {
   "name": "one H1 in redesigned sections",
@@ -112,7 +112,7 @@
  {
   "name": "mobile content order matches spec",
   "pass": true,
-  "detail": "84 < 199 < 298 < 362 < 440 < 711 < 808 < 1071"
+  "detail": "84 < 199 < 298 < 362 < 440 < 711 < 830 < 1072"
  },
  {
   "name": "visible touch targets ≥ 44px",

@@ -305,4 +305,9 @@ header.bh-header { position: relative; top: auto; border-bottom: 0; backdrop-fil
 .bella-trust__label { font-weight: 300; }
 .bella-trust__lead { letter-spacing: 0; }
 .bella-trust__stat { letter-spacing: -.01em; }
-.bh-header__wordmark { letter-spacing: .04em; }
+/* fix: Bodoni's display hairlines read as faded; a sturdier optical size and weight 500 */
+.bella-hero2__heading.is-bodoni { font-weight: 500; font-variation-settings: "opsz" 24; }
+.bella-trust__lead, .bella-trust__stat { font-weight: 500; font-variation-settings: "opsz" 24; }
+/* logo: the current site's letter-spaced BELLA wordmark (Jost 400, 0.5em tracking) */
+.bh-header__wordmark { font-family: var(--bella-body-font); font-weight: 400; font-size: calc(20 * var(--u)); letter-spacing: .5em; margin-right: -.5em; line-height: 1; color: var(--bella-text); }
+@media (max-width: 760px) { .bh-header__wordmark { font-size: 16px; } }

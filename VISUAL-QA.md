@@ -48,7 +48,8 @@ judge structure (positions, sizes, line breaks) separately from photo pixels.
 ## Known or likely differences
 
 1. **Headline font** — Bodoni Moda (a light, high-contrast didone) with an italic
-   second line is now the default, chosen to read as more high-end; it is sized to
+   second line is now the default, chosen to read as more high-end. It's set at
+   weight 500, optical size 24, so the hairlines don't look faded; it is sized to
    68 px so the headline keeps its two lines. Body copy uses Jost at weight 300, and
    nav and button labels are 16 px with slight tracking. This is a deliberate move
    away from the written spec's 76 px heading and 24 px body, at the owner's request.
@@ -57,9 +58,10 @@ judge structure (positions, sizes, line breaks) separately from photo pixels.
    `qa/comparisons/typography-candidates.png` shows six candidates at the reference
    size. The hero section's *Heading font* setting switches between the four best
    fits without code changes.
-2. **Logo** — no logo file exists in the theme, and the header's logo setting is
-   empty, so a "Bella" wordmark is shown. Upload the official logo in
-   *Header → Logo image*; it is drawn 188 px wide with its own aspect ratio.
+2. **Logo** — uses the current site's logo: the letter-spaced "BELLA" wordmark
+   (Jost 400, 0.5 em tracking) from *Header → Wordmark text*. The live header
+   shows the same thing, because no logo image is set. If an image is uploaded in
+   *Header → Logo image*, both headers switch to it, drawn 188 px wide here.
 3. **Photos** — the comparison uses Bella's own `hero-before/after` pair (same room
    and camera position). If the reference shows a different room, that is an
    asset swap in the hero settings, not a layout change.

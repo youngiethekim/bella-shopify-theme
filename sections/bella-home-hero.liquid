@@ -1,6 +1,6 @@
 {{ 'bella-homepage.css' | asset_url | stylesheet_tag }}
 {%- liquid
-  assign font_href = 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap'
+  assign font_href = 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap'
   case section.settings.heading_font
     when 'dm-serif'
       assign font_href = 'family=DM+Serif+Display:ital@0;1&display=swap'
@@ -31,7 +31,7 @@
   <div class="bella-home__wrap">
     <div class="bella-hero2__grid">
       <div class="bella-hero2__copy">
-        <h1 class="bella-hero2__heading{% if section.settings.italic_second_line %} is-italic-2{% endif %}" id="BellaHeroHeading-{{ section.id }}">
+        <h1 class="bella-hero2__heading{% if section.settings.italic_second_line %} is-italic-2{% endif %}{% if section.settings.heading_font == 'bodoni' or section.settings.heading_font == blank %} is-bodoni{% endif %}" id="BellaHeroHeading-{{ section.id }}">
           <span class="bella-hero2__line">{{ section.settings.heading_line_1 | escape }}</span>
           {%- if section.settings.heading_line_2 != blank %} <span class="bella-hero2__line">{{ section.settings.heading_line_2 | escape }}</span>{% endif -%}
         </h1>

@@ -1,5 +1,8 @@
 {%- comment -%}
-  Editorial header used on the homepage redesign (bella-header renders it when
+  Editorial header used on the homepage redesign. The logo is the same one the
+  current site header shows: the header's logo image if one is set, otherwise the
+  letter-spaced "BELLA" wordmark from the Wordmark text setting.
+  bella-header renders it when
   "Use the redesigned header on the homepage" is on). Links come from the
   "Homepage menu" setting when one is chosen — a link with child links becomes
   the dropdown — and otherwise from the fallback list below.
@@ -15,7 +18,6 @@
   assign services = 'Virtual staging|/products/virtual-staging,Virtual renovation|/products/virtual-renovation-service,Furniture removal|/products/virtual-furniture-removal-and-replacement-service,3D rendering|/pages/3d-rendering-services,2D floor plans|/pages/2d-floor-plans,3D floor plans|/pages/3d-floor-plans,Photo editing|/pages/real-estate-photo-editing' | split: ','
 -%}
 {{ 'bella-homepage.css' | asset_url | stylesheet_tag }}
-{%- if s.logo == blank -%}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap">{%- endif -%}
 <header class="bh-header">
   <div class="bh-header__bar">
     <a class="bh-header__logo" href="{{ routes.root_url }}">
@@ -23,7 +25,7 @@
         {%- assign logo_h = 188 | divided_by: s.logo.aspect_ratio | round -%}
         {{ s.logo | image_url: width: 400 | image_tag: alt: shop.name, width: 188, height: logo_h, loading: 'eager', fetchpriority: 'high' }}
       {%- else -%}
-        <span class="bh-header__wordmark">{{ shop.name | default: 'Bella' }}</span>
+        <span class="bh-header__wordmark">{{ s.logo_text | default: shop.name | upcase }}</span>
       {%- endif -%}
     </a>
 
