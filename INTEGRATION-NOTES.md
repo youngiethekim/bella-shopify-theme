@@ -114,9 +114,16 @@ Miami Herald, Storeys, plus the Best of Houzz 2021 award.
   add a "Press outlet" block named Forbes and paste the article URL.
   Only do this with a real Forbes article (not a paid contributor or
   sponsored post presented as editorial).
-- Outlets render as typeset wordmarks, not their official logos, because
-  the logo files live on the store CDN, which this environment can't reach.
-  Each block has an optional logo image_picker; uploading the official
-  logo files there swaps the wordmark for the logo (shown greyscale).
+- **Official logos in use:** Fortune and Houzz (Best of 2021 badge). Both
+  were taken from Bella's own store files (`fortune-logo-2016-840x485.jpg`
+  and the existing Houzz badge logo), cleaned to transparent PNGs and
+  saved as `assets/bella-press-fortune.png` / `assets/bella-press-houzz.png`.
+  They are shown in monochrome to sit quietly in the row.
+- **Still wordmarks:** The Globe and Mail, CBC News, Inman, Miami Herald and
+  Storeys. The store only has article screenshots for these, not logo
+  files, and the logo source this sandbox tried (Wikimedia) refused
+  automated lookups. To switch one over, upload the outlet's official
+  logo (transparent PNG or SVG) to its block's "Logo" field in the theme
+  editor, or add it to `assets/` and set "Theme asset logo".
 - CBC News has no article link (the existing press section links to a
   screenshot image), so it is shown without a link.

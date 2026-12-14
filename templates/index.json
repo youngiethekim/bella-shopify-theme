@@ -1018,7 +1018,9 @@
           "settings": {
             "name": "Fortune",
             "style": "serif",
-            "link": "https://fortune.com/2020/07/05/virtual-home-staging-coronavirus-real-estate-house-hunting-apartments/"
+            "link": "https://fortune.com/2020/07/05/virtual-home-staging-coronavirus-real-estate-house-hunting-apartments/",
+            "logo_asset": "bella-press-fortune.png",
+            "logo_width": 134
           }
         },
         "p2": {
@@ -1065,7 +1067,9 @@
           "type": "award",
           "settings": {
             "title": "Best of Houzz",
-            "subtitle": "2021"
+            "subtitle": "Best of 2021",
+            "logo_asset": "bella-press-houzz.png",
+            "logo_width": 53
           }
         }
       },

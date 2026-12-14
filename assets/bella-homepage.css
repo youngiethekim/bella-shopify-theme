@@ -337,3 +337,9 @@ header.bh-header { position: relative; top: auto; border-bottom: 0; backdrop-fil
   .bella-press-row__mark--sans { font-size: 14px; letter-spacing: .16em; }
   .bella-press-row__mark--sans-bold { font-size: 15px; }
 }
+/* Official logo files: uniform height, monochrome to match the row */
+.bella-press-row__logo { height: clamp(22px, calc(30 * var(--u)), 32px); width: auto; filter: grayscale(1) brightness(.2); opacity: 1; }
+.bella-press-row__award { flex-direction: row; gap: 8px; padding: 7px 12px; }
+.bella-press-row__award-logo { height: 22px; width: auto; display: block; filter: grayscale(1) brightness(.35); }
+.bella-press-row__award-sub { font-size: 13px; letter-spacing: .02em; white-space: nowrap; }
+@media (max-width: 760px) { .bella-press-row__logo { height: 22px; } }

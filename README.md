@@ -90,7 +90,7 @@ Then open `qa/preview/index.html`. `node functional.mjs` expects a folder holdin
 - [ ] Logo confirmed: the current BELLA wordmark (or upload an image logo in Header settings)
 - [ ] "Try Your First Photo Free": wording approved against the $40 voucher, relabelled, or hidden
 - [ ] Trust figures verified: since 2020, 4.9 Google, 11,000+ orders, free revisions
-- [ ] Press row: confirm outlets/links; add Forbes only with a real article link; optionally upload official logos
+- [ ] Press row: confirm outlets/links; add Forbes only with a real article link; upload official logos for Globe and Mail, CBC News, Inman, Miami Herald, Storeys (Fortune + Houzz done); check outlet logo usage is OK
 - [ ] Homepage without the region switcher and phone number accepted
 - [ ] "For Businesses" link target confirmed
 - [ ] Upload panel stays a browser-only prototype for launch (or backend approved)

@@ -33,9 +33,20 @@
             <li class="bella-press-row__item bella-press-row__item--{{ block.type }}" {{ block.shopify_attributes }}>
               {%- capture mark -%}
                 {%- if block.type == 'award' -%}
-                  <span class="bella-press-row__award"><span class="bella-press-row__award-top">{{ block.settings.title | escape }}</span><span class="bella-press-row__award-sub">{{ block.settings.subtitle | escape }}</span></span>
+                  <span class="bella-press-row__award">
+                    {%- if block.settings.logo != blank -%}
+                      {{ block.settings.logo | image_url: height: 48 | image_tag: height: 24, loading: 'lazy', alt: block.settings.title, class: 'bella-press-row__award-logo' }}
+                    {%- elsif block.settings.logo_asset != blank -%}
+                      <img class="bella-press-row__award-logo" src="{{ block.settings.logo_asset | asset_url }}" alt="{{ block.settings.title | escape }}" height="24" width="{{ block.settings.logo_width | default: 53 }}" loading="lazy">
+                    {%- else -%}
+                      <span class="bella-press-row__award-top">{{ block.settings.title | escape }}</span>
+                    {%- endif -%}
+                    <span class="bella-press-row__award-sub">{{ block.settings.subtitle | escape }}</span>
+                  </span>
                 {%- elsif block.settings.logo != blank -%}
                   {{ block.settings.logo | image_url: height: 64 | image_tag: height: 32, loading: 'lazy', alt: block.settings.name, class: 'bella-press-row__logo' }}
+                {%- elsif block.settings.logo_asset != blank -%}
+                  <img class="bella-press-row__logo" src="{{ block.settings.logo_asset | asset_url }}" alt="{{ block.settings.name | escape }}" height="32" width="{{ block.settings.logo_width | default: 134 }}" loading="lazy">
                 {%- else -%}
                   <span class="bella-press-row__mark bella-press-row__mark--{{ block.settings.style }}">{{ block.settings.name | escape }}</span>
                 {%- endif -%}
@@ -80,7 +91,9 @@
       "settings": [
         { "type": "text", "id": "name", "label": "Outlet name", "default": "Outlet" },
         { "type": "url", "id": "link", "label": "Article link", "info": "Link to the original coverage. Leave empty to show the name without a link." },
-        { "type": "image_picker", "id": "logo", "label": "Logo (optional)", "info": "Use the outlet's official logo file. Without one, the name is set as a wordmark." },
+        { "type": "image_picker", "id": "logo", "label": "Logo (optional)", "info": "Use the outlet's official logo file (transparent PNG or SVG). Without one, the name is set as a wordmark." },
+        { "type": "text", "id": "logo_asset", "label": "Theme asset logo (developer)", "info": "File name in the theme's assets folder, e.g. bella-press-fortune.png. Used when no logo image is chosen." },
+        { "type": "number", "id": "logo_width", "label": "Theme asset logo width at 32px tall" },
         { "type": "select", "id": "style", "label": "Wordmark style", "default": "serif", "options": [
           { "value": "serif", "label": "Serif capitals" },
           { "value": "serif-italic", "label": "Serif italic" },
@@ -95,7 +108,10 @@
       "name": "Award",
       "settings": [
         { "type": "text", "id": "title", "label": "Award", "default": "Best of Houzz" },
-        { "type": "text", "id": "subtitle", "label": "Year or detail", "default": "2021" }
+        { "type": "text", "id": "subtitle", "label": "Year or detail", "default": "2021" },
+        { "type": "image_picker", "id": "logo", "label": "Logo (optional)", "info": "Official logo; replaces the award name." },
+        { "type": "text", "id": "logo_asset", "label": "Theme asset logo (developer)" },
+        { "type": "number", "id": "logo_width", "label": "Theme asset logo width at 24px tall" }
       ],
       "limit": 2
     }
@@ -108,13 +124,13 @@
         { "type": "stat", "settings": { "stat": "4.9", "star": true, "label": "Google rating" } },
         { "type": "stat", "settings": { "stat": "11,000+", "label": "Historical orders" } },
         { "type": "stat", "settings": { "stat": "24–48 hrs", "label": "Turnaround" } },
-        { "type": "press", "settings": { "name": "Fortune", "style": "serif", "link": "https://fortune.com/2020/07/05/virtual-home-staging-coronavirus-real-estate-house-hunting-apartments/" } },
+        { "type": "press", "settings": { "name": "Fortune", "style": "serif", "logo_asset": "bella-press-fortune.png", "logo_width": 134, "link": "https://fortune.com/2020/07/05/virtual-home-staging-coronavirus-real-estate-house-hunting-apartments/" } },
         { "type": "press", "settings": { "name": "The Globe and Mail", "style": "serif-italic", "link": "https://www.theglobeandmail.com/real-estate/article-in-some-real-estate-listings-its-hard-to-see-whats-real/" } },
         { "type": "press", "settings": { "name": "CBC News", "style": "sans-bold" } },
         { "type": "press", "settings": { "name": "Inman", "style": "sans", "link": "https://www.inman.com/2024/02/09/is-it-real-or-is-it-bella-staging-tech-review/" } },
         { "type": "press", "settings": { "name": "Miami Herald", "style": "serif", "link": "https://www.miamiherald.com/news/business/real-estate-news/article277824868.html" } },
         { "type": "press", "settings": { "name": "Storeys", "style": "sans", "link": "https://storeys.com/virtual-staging-is-changing-the-property-marketing-game/" } },
-        { "type": "award", "settings": { "title": "Best of Houzz", "subtitle": "2021" } }
+        { "type": "award", "settings": { "title": "Best of Houzz", "subtitle": "Best of 2021", "logo_asset": "bella-press-houzz.png", "logo_width": 53 } }
       ]
     }
   ]
