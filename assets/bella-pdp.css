@@ -114,7 +114,9 @@
 .feat-svc .fs-body{grid-area:body}
 .feat-svc.flip{grid-template-columns:1fr 1.05fr;grid-template-areas:"body img"}
 @media(max-width:820px){
-  .feat-svc.flip{grid-template-columns:1fr;grid-template-areas:"img" "body"}
+  /* both orientations stack on phones; without the non-flip selector the
+     "img body" areas kept a 2-column grid and the image column collapsed to 0 */
+  .feat-list .feat-svc,.feat-svc.flip{grid-template-columns:1fr;grid-template-areas:"img" "body"}
 }
 /* ---- lookbook favorites ---- */
 .blb-fav{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(253,252,250,.92);color:#B7B1A8;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px -6px rgba(20,18,16,.35);transition:.15s;font-family:inherit}
