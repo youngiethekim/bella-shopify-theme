@@ -27,7 +27,7 @@
     {%- comment -%} 1 · Identity: what is this, is it credible, what does it cost {%- endcomment -%}
     <div class="ph-head">
       <p class="micro">{{ product.type | default: section.settings.eyebrow_fallback }}</p>
-      <h1>{{ product.title }}</h1>
+      <h1>{% if product.handle == 'virtual-staging' %}Order Virtual Staging, US$37 a Photo{% else %}{{ product.title }}{% endif %}</h1>
       {%- if section.settings.cred_text != blank -%}
         <div class="ph-rating">
           <span class="stars5" aria-hidden="true">

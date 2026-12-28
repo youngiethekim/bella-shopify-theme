@@ -5,8 +5,8 @@
 {%- assign seo_desc = page_description -%}
 {%- if request.page_type == 'index' -%}
   {%- assign vs_seo_price = all_products['virtual-staging'].price_min | money_without_trailing_zeros -%}
-  {%- assign seo_title = 'Bella Virtual Staging | 3D Rendering, Canada & US' -%}
-  {%- assign seo_desc = 'Designer virtual staging for real estate in Canada and the US — MLS-ready in 24–48 hours, from ' | append: vs_seo_price | append: ' a photo. Plus 3D rendering, floor plans, photo editing and 360 tours. Rated 4.9 on Google.' -%}
+  {%- assign seo_title = 'Virtual Staging by Designers, Canada & US | Bella' -%}
+  {%- assign seo_desc = 'Designer virtual staging for listings in Canada and the US. MLS-ready in 24 to 48 hours, from $48 a photo, plus 3D rendering and floor plans.' -%}
 {%- endif -%}
 <meta property="og:title" content="{{ seo_title | escape }}">
 {%- if seo_desc %}
